@@ -20,12 +20,14 @@ public class DriverSettingsRequest : RpcMessage {
 public data class DriverSettingsResponse(
   public val enabled: Boolean = false,
   public val sendVelocity: Boolean = false,
+  public val controllerTrackingFallback: Boolean = false,
 ) : RpcMessage {
   public fun encode(builder: FlatBufferWriter): Int {
 
-    builder.startTable(2)
+    builder.startTable(3)
     builder.addBoolean(0, enabled, false)
     builder.addBoolean(1, sendVelocity, false)
+    builder.addBoolean(2, controllerTrackingFallback, false)
     return builder.endTable()
   }
 
@@ -36,10 +38,12 @@ public data class DriverSettingsResponse(
 
       val __offset_enabled = if (vtableSize > 4) bb.getShort(vtableOffset + 4).toInt() else 0
       val __offset_sendVelocity = if (vtableSize > 6) bb.getShort(vtableOffset + 6).toInt() else 0
+      val __offset_controllerTrackingFallback = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
 
       return DriverSettingsResponse(
               enabled = if (__offset_enabled != 0) bb.get(tableOffset + __offset_enabled) != 0.toByte() else false,
-              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false
+              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false,
+              controllerTrackingFallback = if (__offset_controllerTrackingFallback != 0) bb.get(tableOffset + __offset_controllerTrackingFallback) != 0.toByte() else false
           )
     }
   }
@@ -48,12 +52,14 @@ public data class DriverSettingsResponse(
 public data class ChangeDriverSettingsRequest(
   public val enabled: Boolean = false,
   public val sendVelocity: Boolean = false,
+  public val controllerTrackingFallback: Boolean = false,
 ) : RpcMessage {
   public fun encode(builder: FlatBufferWriter): Int {
 
-    builder.startTable(2)
+    builder.startTable(3)
     builder.addBoolean(0, enabled, false)
     builder.addBoolean(1, sendVelocity, false)
+    builder.addBoolean(2, controllerTrackingFallback, false)
     return builder.endTable()
   }
 
@@ -64,10 +70,12 @@ public data class ChangeDriverSettingsRequest(
 
       val __offset_enabled = if (vtableSize > 4) bb.getShort(vtableOffset + 4).toInt() else 0
       val __offset_sendVelocity = if (vtableSize > 6) bb.getShort(vtableOffset + 6).toInt() else 0
+      val __offset_controllerTrackingFallback = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
 
       return ChangeDriverSettingsRequest(
               enabled = if (__offset_enabled != 0) bb.get(tableOffset + __offset_enabled) != 0.toByte() else false,
-              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false
+              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false,
+              controllerTrackingFallback = if (__offset_controllerTrackingFallback != 0) bb.get(tableOffset + __offset_controllerTrackingFallback) != 0.toByte() else false
           )
     }
   }

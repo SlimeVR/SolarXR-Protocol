@@ -17,19 +17,23 @@ public final class DriverSettingsResponse extends Table {
 
   public boolean enabled() { int o = __offset(4); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
   public boolean sendVelocity() { int o = __offset(6); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
+  public boolean controllerTrackingFallback() { int o = __offset(8); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
 
   public static int createDriverSettingsResponse(FlatBufferBuilder builder,
       boolean enabled,
-      boolean sendVelocity) {
-    builder.startTable(2);
+      boolean sendVelocity,
+      boolean controllerTrackingFallback) {
+    builder.startTable(3);
+    DriverSettingsResponse.addControllerTrackingFallback(builder, controllerTrackingFallback);
     DriverSettingsResponse.addSendVelocity(builder, sendVelocity);
     DriverSettingsResponse.addEnabled(builder, enabled);
     return DriverSettingsResponse.endDriverSettingsResponse(builder);
   }
 
-  public static void startDriverSettingsResponse(FlatBufferBuilder builder) { builder.startTable(2); }
+  public static void startDriverSettingsResponse(FlatBufferBuilder builder) { builder.startTable(3); }
   public static void addEnabled(FlatBufferBuilder builder, boolean enabled) { builder.addBoolean(0, enabled, false); }
   public static void addSendVelocity(FlatBufferBuilder builder, boolean sendVelocity) { builder.addBoolean(1, sendVelocity, false); }
+  public static void addControllerTrackingFallback(FlatBufferBuilder builder, boolean controllerTrackingFallback) { builder.addBoolean(2, controllerTrackingFallback, false); }
   public static int endDriverSettingsResponse(FlatBufferBuilder builder) {
     int o = builder.endTable();
     return o;
@@ -51,13 +55,16 @@ public final class DriverSettingsResponse extends Table {
     _o.setEnabled(_oEnabled);
     boolean _oSendVelocity = sendVelocity();
     _o.setSendVelocity(_oSendVelocity);
+    boolean _oControllerTrackingFallback = controllerTrackingFallback();
+    _o.setControllerTrackingFallback(_oControllerTrackingFallback);
   }
   public static int pack(FlatBufferBuilder builder, DriverSettingsResponseT _o) {
     if (_o == null) return 0;
     return createDriverSettingsResponse(
       builder,
       _o.getEnabled(),
-      _o.getSendVelocity());
+      _o.getSendVelocity(),
+      _o.getControllerTrackingFallback());
   }
 }
 

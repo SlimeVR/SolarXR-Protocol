@@ -27,6 +27,7 @@ impl<'a> flatbuffers::Follow<'a> for ChangeDriverSettingsRequest<'a> {
 impl<'a> ChangeDriverSettingsRequest<'a> {
   pub const VT_ENABLED: flatbuffers::VOffsetT = 4;
   pub const VT_SEND_VELOCITY: flatbuffers::VOffsetT = 6;
+  pub const VT_CONTROLLER_TRACKING_FALLBACK: flatbuffers::VOffsetT = 8;
 
   #[inline]
   pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
@@ -38,6 +39,7 @@ impl<'a> ChangeDriverSettingsRequest<'a> {
     args: &'args ChangeDriverSettingsRequestArgs
   ) -> flatbuffers::WIPOffset<ChangeDriverSettingsRequest<'bldr>> {
     let mut builder = ChangeDriverSettingsRequestBuilder::new(_fbb);
+    builder.add_controller_tracking_fallback(args.controller_tracking_fallback);
     builder.add_send_velocity(args.send_velocity);
     builder.add_enabled(args.enabled);
     builder.finish()
@@ -58,6 +60,13 @@ impl<'a> ChangeDriverSettingsRequest<'a> {
     // which contains a valid value in this slot
     unsafe { self._tab.get::<bool>(ChangeDriverSettingsRequest::VT_SEND_VELOCITY, Some(false)).unwrap()}
   }
+  #[inline]
+  pub fn controller_tracking_fallback(&self) -> bool {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<bool>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK, Some(false)).unwrap()}
+  }
 }
 
 impl flatbuffers::Verifiable for ChangeDriverSettingsRequest<'_> {
@@ -69,6 +78,7 @@ impl flatbuffers::Verifiable for ChangeDriverSettingsRequest<'_> {
     v.visit_table(pos)?
      .visit_field::<bool>("enabled", Self::VT_ENABLED, false)?
      .visit_field::<bool>("send_velocity", Self::VT_SEND_VELOCITY, false)?
+     .visit_field::<bool>("controller_tracking_fallback", Self::VT_CONTROLLER_TRACKING_FALLBACK, false)?
      .finish();
     Ok(())
   }
@@ -76,6 +86,7 @@ impl flatbuffers::Verifiable for ChangeDriverSettingsRequest<'_> {
 pub struct ChangeDriverSettingsRequestArgs {
     pub enabled: bool,
     pub send_velocity: bool,
+    pub controller_tracking_fallback: bool,
 }
 impl<'a> Default for ChangeDriverSettingsRequestArgs {
   #[inline]
@@ -83,6 +94,7 @@ impl<'a> Default for ChangeDriverSettingsRequestArgs {
     ChangeDriverSettingsRequestArgs {
       enabled: false,
       send_velocity: false,
+      controller_tracking_fallback: false,
     }
   }
 }
@@ -99,6 +111,10 @@ impl<'a: 'b, 'b> ChangeDriverSettingsRequestBuilder<'a, 'b> {
   #[inline]
   pub fn add_send_velocity(&mut self, send_velocity: bool) {
     self.fbb_.push_slot::<bool>(ChangeDriverSettingsRequest::VT_SEND_VELOCITY, send_velocity, false);
+  }
+  #[inline]
+  pub fn add_controller_tracking_fallback(&mut self, controller_tracking_fallback: bool) {
+    self.fbb_.push_slot::<bool>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK, controller_tracking_fallback, false);
   }
   #[inline]
   pub fn new(_fbb: &'b mut flatbuffers::FlatBufferBuilder<'a>) -> ChangeDriverSettingsRequestBuilder<'a, 'b> {
@@ -120,6 +136,7 @@ impl core::fmt::Debug for ChangeDriverSettingsRequest<'_> {
     let mut ds = f.debug_struct("ChangeDriverSettingsRequest");
       ds.field("enabled", &self.enabled());
       ds.field("send_velocity", &self.send_velocity());
+      ds.field("controller_tracking_fallback", &self.controller_tracking_fallback());
       ds.finish()
   }
 }

@@ -9195,7 +9195,8 @@ struct DriverSettingsResponse FLATBUFFERS_FINAL_CLASS : private flatbuffers::Tab
   typedef DriverSettingsResponseBuilder Builder;
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_ENABLED = 4,
-    VT_SEND_VELOCITY = 6
+    VT_SEND_VELOCITY = 6,
+    VT_CONTROLLER_TRACKING_FALLBACK = 8
   };
   bool enabled() const {
     return GetField<uint8_t>(VT_ENABLED, 0) != 0;
@@ -9203,10 +9204,14 @@ struct DriverSettingsResponse FLATBUFFERS_FINAL_CLASS : private flatbuffers::Tab
   bool send_velocity() const {
     return GetField<uint8_t>(VT_SEND_VELOCITY, 0) != 0;
   }
+  bool controller_tracking_fallback() const {
+    return GetField<uint8_t>(VT_CONTROLLER_TRACKING_FALLBACK, 0) != 0;
+  }
   bool Verify(flatbuffers::Verifier &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint8_t>(verifier, VT_ENABLED, 1) &&
            VerifyField<uint8_t>(verifier, VT_SEND_VELOCITY, 1) &&
+           VerifyField<uint8_t>(verifier, VT_CONTROLLER_TRACKING_FALLBACK, 1) &&
            verifier.EndTable();
   }
 };
@@ -9220,6 +9225,9 @@ struct DriverSettingsResponseBuilder {
   }
   void add_send_velocity(bool send_velocity) {
     fbb_.AddElement<uint8_t>(DriverSettingsResponse::VT_SEND_VELOCITY, static_cast<uint8_t>(send_velocity), 0);
+  }
+  void add_controller_tracking_fallback(bool controller_tracking_fallback) {
+    fbb_.AddElement<uint8_t>(DriverSettingsResponse::VT_CONTROLLER_TRACKING_FALLBACK, static_cast<uint8_t>(controller_tracking_fallback), 0);
   }
   explicit DriverSettingsResponseBuilder(flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
@@ -9235,8 +9243,10 @@ struct DriverSettingsResponseBuilder {
 inline flatbuffers::Offset<DriverSettingsResponse> CreateDriverSettingsResponse(
     flatbuffers::FlatBufferBuilder &_fbb,
     bool enabled = false,
-    bool send_velocity = false) {
+    bool send_velocity = false,
+    bool controller_tracking_fallback = false) {
   DriverSettingsResponseBuilder builder_(_fbb);
+  builder_.add_controller_tracking_fallback(controller_tracking_fallback);
   builder_.add_send_velocity(send_velocity);
   builder_.add_enabled(enabled);
   return builder_.Finish();
@@ -9246,7 +9256,8 @@ struct ChangeDriverSettingsRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers
   typedef ChangeDriverSettingsRequestBuilder Builder;
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_ENABLED = 4,
-    VT_SEND_VELOCITY = 6
+    VT_SEND_VELOCITY = 6,
+    VT_CONTROLLER_TRACKING_FALLBACK = 8
   };
   bool enabled() const {
     return GetField<uint8_t>(VT_ENABLED, 0) != 0;
@@ -9254,10 +9265,14 @@ struct ChangeDriverSettingsRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers
   bool send_velocity() const {
     return GetField<uint8_t>(VT_SEND_VELOCITY, 0) != 0;
   }
+  bool controller_tracking_fallback() const {
+    return GetField<uint8_t>(VT_CONTROLLER_TRACKING_FALLBACK, 0) != 0;
+  }
   bool Verify(flatbuffers::Verifier &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint8_t>(verifier, VT_ENABLED, 1) &&
            VerifyField<uint8_t>(verifier, VT_SEND_VELOCITY, 1) &&
+           VerifyField<uint8_t>(verifier, VT_CONTROLLER_TRACKING_FALLBACK, 1) &&
            verifier.EndTable();
   }
 };
@@ -9271,6 +9286,9 @@ struct ChangeDriverSettingsRequestBuilder {
   }
   void add_send_velocity(bool send_velocity) {
     fbb_.AddElement<uint8_t>(ChangeDriverSettingsRequest::VT_SEND_VELOCITY, static_cast<uint8_t>(send_velocity), 0);
+  }
+  void add_controller_tracking_fallback(bool controller_tracking_fallback) {
+    fbb_.AddElement<uint8_t>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK, static_cast<uint8_t>(controller_tracking_fallback), 0);
   }
   explicit ChangeDriverSettingsRequestBuilder(flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
@@ -9286,8 +9304,10 @@ struct ChangeDriverSettingsRequestBuilder {
 inline flatbuffers::Offset<ChangeDriverSettingsRequest> CreateChangeDriverSettingsRequest(
     flatbuffers::FlatBufferBuilder &_fbb,
     bool enabled = false,
-    bool send_velocity = false) {
+    bool send_velocity = false,
+    bool controller_tracking_fallback = false) {
   ChangeDriverSettingsRequestBuilder builder_(_fbb);
+  builder_.add_controller_tracking_fallback(controller_tracking_fallback);
   builder_.add_send_velocity(send_velocity);
   builder_.add_enabled(enabled);
   return builder_.Finish();

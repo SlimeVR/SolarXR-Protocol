@@ -10,6 +10,7 @@ import com.google.flatbuffers.*;
 public class ChangeDriverSettingsRequestT {
   private boolean enabled;
   private boolean sendVelocity;
+  private boolean controllerTrackingFallback;
 
   public boolean getEnabled() { return enabled; }
 
@@ -19,10 +20,15 @@ public class ChangeDriverSettingsRequestT {
 
   public void setSendVelocity(boolean sendVelocity) { this.sendVelocity = sendVelocity; }
 
+  public boolean getControllerTrackingFallback() { return controllerTrackingFallback; }
+
+  public void setControllerTrackingFallback(boolean controllerTrackingFallback) { this.controllerTrackingFallback = controllerTrackingFallback; }
+
 
   public ChangeDriverSettingsRequestT() {
     this.enabled = false;
     this.sendVelocity = false;
+    this.controllerTrackingFallback = false;
   }
 }
 
