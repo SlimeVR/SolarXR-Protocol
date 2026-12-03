@@ -11,6 +11,9 @@ public class DriverSettingsResponseT {
   private boolean enabled;
   private boolean sendVelocity;
   private boolean controllerTrackingFallback;
+  private float controllerTrackingFallbackPoseDeadzone;
+  private boolean controllerTrackingFallbackInterpolation;
+  private float controllerTrackingFallbackInterpolationDuration;
 
   public boolean getEnabled() { return enabled; }
 
@@ -24,11 +27,26 @@ public class DriverSettingsResponseT {
 
   public void setControllerTrackingFallback(boolean controllerTrackingFallback) { this.controllerTrackingFallback = controllerTrackingFallback; }
 
+  public float getControllerTrackingFallbackPoseDeadzone() { return controllerTrackingFallbackPoseDeadzone; }
+
+  public void setControllerTrackingFallbackPoseDeadzone(float controllerTrackingFallbackPoseDeadzone) { this.controllerTrackingFallbackPoseDeadzone = controllerTrackingFallbackPoseDeadzone; }
+
+  public boolean getControllerTrackingFallbackInterpolation() { return controllerTrackingFallbackInterpolation; }
+
+  public void setControllerTrackingFallbackInterpolation(boolean controllerTrackingFallbackInterpolation) { this.controllerTrackingFallbackInterpolation = controllerTrackingFallbackInterpolation; }
+
+  public float getControllerTrackingFallbackInterpolationDuration() { return controllerTrackingFallbackInterpolationDuration; }
+
+  public void setControllerTrackingFallbackInterpolationDuration(float controllerTrackingFallbackInterpolationDuration) { this.controllerTrackingFallbackInterpolationDuration = controllerTrackingFallbackInterpolationDuration; }
+
 
   public DriverSettingsResponseT() {
     this.enabled = false;
     this.sendVelocity = false;
     this.controllerTrackingFallback = false;
+    this.controllerTrackingFallbackPoseDeadzone = 0.0f;
+    this.controllerTrackingFallbackInterpolation = false;
+    this.controllerTrackingFallbackInterpolationDuration = 0.0f;
   }
 }
 

@@ -7,6 +7,9 @@ import java.lang.*;
 import java.util.*;
 import com.google.flatbuffers.*;
 
+/**
+ * See member descriptions in DriverSettingsResponse.
+ */
 @SuppressWarnings("unused")
 public final class ChangeDriverSettingsRequest extends Table {
   public static void ValidateVersion() { Constants.FLATBUFFERS_22_10_26(); }
@@ -18,22 +21,34 @@ public final class ChangeDriverSettingsRequest extends Table {
   public boolean enabled() { int o = __offset(4); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
   public boolean sendVelocity() { int o = __offset(6); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
   public boolean controllerTrackingFallback() { int o = __offset(8); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
+  public float controllerTrackingFallbackPoseDeadzone() { int o = __offset(10); return o != 0 ? bb.getFloat(o + bb_pos) : 0.0f; }
+  public boolean controllerTrackingFallbackInterpolation() { int o = __offset(12); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
+  public float controllerTrackingFallbackInterpolationDuration() { int o = __offset(14); return o != 0 ? bb.getFloat(o + bb_pos) : 0.0f; }
 
   public static int createChangeDriverSettingsRequest(FlatBufferBuilder builder,
       boolean enabled,
       boolean sendVelocity,
-      boolean controllerTrackingFallback) {
-    builder.startTable(3);
+      boolean controllerTrackingFallback,
+      float controllerTrackingFallbackPoseDeadzone,
+      boolean controllerTrackingFallbackInterpolation,
+      float controllerTrackingFallbackInterpolationDuration) {
+    builder.startTable(6);
+    ChangeDriverSettingsRequest.addControllerTrackingFallbackInterpolationDuration(builder, controllerTrackingFallbackInterpolationDuration);
+    ChangeDriverSettingsRequest.addControllerTrackingFallbackPoseDeadzone(builder, controllerTrackingFallbackPoseDeadzone);
+    ChangeDriverSettingsRequest.addControllerTrackingFallbackInterpolation(builder, controllerTrackingFallbackInterpolation);
     ChangeDriverSettingsRequest.addControllerTrackingFallback(builder, controllerTrackingFallback);
     ChangeDriverSettingsRequest.addSendVelocity(builder, sendVelocity);
     ChangeDriverSettingsRequest.addEnabled(builder, enabled);
     return ChangeDriverSettingsRequest.endChangeDriverSettingsRequest(builder);
   }
 
-  public static void startChangeDriverSettingsRequest(FlatBufferBuilder builder) { builder.startTable(3); }
+  public static void startChangeDriverSettingsRequest(FlatBufferBuilder builder) { builder.startTable(6); }
   public static void addEnabled(FlatBufferBuilder builder, boolean enabled) { builder.addBoolean(0, enabled, false); }
   public static void addSendVelocity(FlatBufferBuilder builder, boolean sendVelocity) { builder.addBoolean(1, sendVelocity, false); }
   public static void addControllerTrackingFallback(FlatBufferBuilder builder, boolean controllerTrackingFallback) { builder.addBoolean(2, controllerTrackingFallback, false); }
+  public static void addControllerTrackingFallbackPoseDeadzone(FlatBufferBuilder builder, float controllerTrackingFallbackPoseDeadzone) { builder.addFloat(3, controllerTrackingFallbackPoseDeadzone, 0.0f); }
+  public static void addControllerTrackingFallbackInterpolation(FlatBufferBuilder builder, boolean controllerTrackingFallbackInterpolation) { builder.addBoolean(4, controllerTrackingFallbackInterpolation, false); }
+  public static void addControllerTrackingFallbackInterpolationDuration(FlatBufferBuilder builder, float controllerTrackingFallbackInterpolationDuration) { builder.addFloat(5, controllerTrackingFallbackInterpolationDuration, 0.0f); }
   public static int endChangeDriverSettingsRequest(FlatBufferBuilder builder) {
     int o = builder.endTable();
     return o;
@@ -57,6 +72,12 @@ public final class ChangeDriverSettingsRequest extends Table {
     _o.setSendVelocity(_oSendVelocity);
     boolean _oControllerTrackingFallback = controllerTrackingFallback();
     _o.setControllerTrackingFallback(_oControllerTrackingFallback);
+    float _oControllerTrackingFallbackPoseDeadzone = controllerTrackingFallbackPoseDeadzone();
+    _o.setControllerTrackingFallbackPoseDeadzone(_oControllerTrackingFallbackPoseDeadzone);
+    boolean _oControllerTrackingFallbackInterpolation = controllerTrackingFallbackInterpolation();
+    _o.setControllerTrackingFallbackInterpolation(_oControllerTrackingFallbackInterpolation);
+    float _oControllerTrackingFallbackInterpolationDuration = controllerTrackingFallbackInterpolationDuration();
+    _o.setControllerTrackingFallbackInterpolationDuration(_oControllerTrackingFallbackInterpolationDuration);
   }
   public static int pack(FlatBufferBuilder builder, ChangeDriverSettingsRequestT _o) {
     if (_o == null) return 0;
@@ -64,7 +85,10 @@ public final class ChangeDriverSettingsRequest extends Table {
       builder,
       _o.getEnabled(),
       _o.getSendVelocity(),
-      _o.getControllerTrackingFallback());
+      _o.getControllerTrackingFallback(),
+      _o.getControllerTrackingFallbackPoseDeadzone(),
+      _o.getControllerTrackingFallbackInterpolation(),
+      _o.getControllerTrackingFallbackInterpolationDuration());
   }
 }
 

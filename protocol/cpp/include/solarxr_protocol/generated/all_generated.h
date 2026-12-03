@@ -9196,7 +9196,10 @@ struct DriverSettingsResponse FLATBUFFERS_FINAL_CLASS : private flatbuffers::Tab
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_ENABLED = 4,
     VT_SEND_VELOCITY = 6,
-    VT_CONTROLLER_TRACKING_FALLBACK = 8
+    VT_CONTROLLER_TRACKING_FALLBACK = 8,
+    VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE = 10,
+    VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION = 12,
+    VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION = 14
   };
   bool enabled() const {
     return GetField<uint8_t>(VT_ENABLED, 0) != 0;
@@ -9204,14 +9207,33 @@ struct DriverSettingsResponse FLATBUFFERS_FINAL_CLASS : private flatbuffers::Tab
   bool send_velocity() const {
     return GetField<uint8_t>(VT_SEND_VELOCITY, 0) != 0;
   }
+  /// Use hand trackers to override controller tracking when controller
+  /// tracking is lost or diverges too much from the hand tracker.
   bool controller_tracking_fallback() const {
     return GetField<uint8_t>(VT_CONTROLLER_TRACKING_FALLBACK, 0) != 0;
+  }
+  /// The maximum allowed range the real controller tracker's position
+  /// can diverge from the hand tracker before the override kicks in.
+  float controller_tracking_fallback_pose_deadzone() const {
+    return GetField<float>(VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE, 0.0f);
+  }
+  /// Interpolate between the last good pose from the controller into
+  /// the pose from the hand tracker.
+  bool controller_tracking_fallback_interpolation() const {
+    return GetField<uint8_t>(VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, 0) != 0;
+  }
+  /// How long the interpolation should take (in seconds).
+  float controller_tracking_fallback_interpolation_duration() const {
+    return GetField<float>(VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, 0.0f);
   }
   bool Verify(flatbuffers::Verifier &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint8_t>(verifier, VT_ENABLED, 1) &&
            VerifyField<uint8_t>(verifier, VT_SEND_VELOCITY, 1) &&
            VerifyField<uint8_t>(verifier, VT_CONTROLLER_TRACKING_FALLBACK, 1) &&
+           VerifyField<float>(verifier, VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE, 4) &&
+           VerifyField<uint8_t>(verifier, VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, 1) &&
+           VerifyField<float>(verifier, VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, 4) &&
            verifier.EndTable();
   }
 };
@@ -9229,6 +9251,15 @@ struct DriverSettingsResponseBuilder {
   void add_controller_tracking_fallback(bool controller_tracking_fallback) {
     fbb_.AddElement<uint8_t>(DriverSettingsResponse::VT_CONTROLLER_TRACKING_FALLBACK, static_cast<uint8_t>(controller_tracking_fallback), 0);
   }
+  void add_controller_tracking_fallback_pose_deadzone(float controller_tracking_fallback_pose_deadzone) {
+    fbb_.AddElement<float>(DriverSettingsResponse::VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE, controller_tracking_fallback_pose_deadzone, 0.0f);
+  }
+  void add_controller_tracking_fallback_interpolation(bool controller_tracking_fallback_interpolation) {
+    fbb_.AddElement<uint8_t>(DriverSettingsResponse::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, static_cast<uint8_t>(controller_tracking_fallback_interpolation), 0);
+  }
+  void add_controller_tracking_fallback_interpolation_duration(float controller_tracking_fallback_interpolation_duration) {
+    fbb_.AddElement<float>(DriverSettingsResponse::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, controller_tracking_fallback_interpolation_duration, 0.0f);
+  }
   explicit DriverSettingsResponseBuilder(flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
@@ -9244,20 +9275,30 @@ inline flatbuffers::Offset<DriverSettingsResponse> CreateDriverSettingsResponse(
     flatbuffers::FlatBufferBuilder &_fbb,
     bool enabled = false,
     bool send_velocity = false,
-    bool controller_tracking_fallback = false) {
+    bool controller_tracking_fallback = false,
+    float controller_tracking_fallback_pose_deadzone = 0.0f,
+    bool controller_tracking_fallback_interpolation = false,
+    float controller_tracking_fallback_interpolation_duration = 0.0f) {
   DriverSettingsResponseBuilder builder_(_fbb);
+  builder_.add_controller_tracking_fallback_interpolation_duration(controller_tracking_fallback_interpolation_duration);
+  builder_.add_controller_tracking_fallback_pose_deadzone(controller_tracking_fallback_pose_deadzone);
+  builder_.add_controller_tracking_fallback_interpolation(controller_tracking_fallback_interpolation);
   builder_.add_controller_tracking_fallback(controller_tracking_fallback);
   builder_.add_send_velocity(send_velocity);
   builder_.add_enabled(enabled);
   return builder_.Finish();
 }
 
+/// See member descriptions in DriverSettingsResponse.
 struct ChangeDriverSettingsRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   typedef ChangeDriverSettingsRequestBuilder Builder;
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_ENABLED = 4,
     VT_SEND_VELOCITY = 6,
-    VT_CONTROLLER_TRACKING_FALLBACK = 8
+    VT_CONTROLLER_TRACKING_FALLBACK = 8,
+    VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE = 10,
+    VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION = 12,
+    VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION = 14
   };
   bool enabled() const {
     return GetField<uint8_t>(VT_ENABLED, 0) != 0;
@@ -9268,11 +9309,23 @@ struct ChangeDriverSettingsRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers
   bool controller_tracking_fallback() const {
     return GetField<uint8_t>(VT_CONTROLLER_TRACKING_FALLBACK, 0) != 0;
   }
+  float controller_tracking_fallback_pose_deadzone() const {
+    return GetField<float>(VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE, 0.0f);
+  }
+  bool controller_tracking_fallback_interpolation() const {
+    return GetField<uint8_t>(VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, 0) != 0;
+  }
+  float controller_tracking_fallback_interpolation_duration() const {
+    return GetField<float>(VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, 0.0f);
+  }
   bool Verify(flatbuffers::Verifier &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint8_t>(verifier, VT_ENABLED, 1) &&
            VerifyField<uint8_t>(verifier, VT_SEND_VELOCITY, 1) &&
            VerifyField<uint8_t>(verifier, VT_CONTROLLER_TRACKING_FALLBACK, 1) &&
+           VerifyField<float>(verifier, VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE, 4) &&
+           VerifyField<uint8_t>(verifier, VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, 1) &&
+           VerifyField<float>(verifier, VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, 4) &&
            verifier.EndTable();
   }
 };
@@ -9290,6 +9343,15 @@ struct ChangeDriverSettingsRequestBuilder {
   void add_controller_tracking_fallback(bool controller_tracking_fallback) {
     fbb_.AddElement<uint8_t>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK, static_cast<uint8_t>(controller_tracking_fallback), 0);
   }
+  void add_controller_tracking_fallback_pose_deadzone(float controller_tracking_fallback_pose_deadzone) {
+    fbb_.AddElement<float>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE, controller_tracking_fallback_pose_deadzone, 0.0f);
+  }
+  void add_controller_tracking_fallback_interpolation(bool controller_tracking_fallback_interpolation) {
+    fbb_.AddElement<uint8_t>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, static_cast<uint8_t>(controller_tracking_fallback_interpolation), 0);
+  }
+  void add_controller_tracking_fallback_interpolation_duration(float controller_tracking_fallback_interpolation_duration) {
+    fbb_.AddElement<float>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, controller_tracking_fallback_interpolation_duration, 0.0f);
+  }
   explicit ChangeDriverSettingsRequestBuilder(flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
@@ -9305,8 +9367,14 @@ inline flatbuffers::Offset<ChangeDriverSettingsRequest> CreateChangeDriverSettin
     flatbuffers::FlatBufferBuilder &_fbb,
     bool enabled = false,
     bool send_velocity = false,
-    bool controller_tracking_fallback = false) {
+    bool controller_tracking_fallback = false,
+    float controller_tracking_fallback_pose_deadzone = 0.0f,
+    bool controller_tracking_fallback_interpolation = false,
+    float controller_tracking_fallback_interpolation_duration = 0.0f) {
   ChangeDriverSettingsRequestBuilder builder_(_fbb);
+  builder_.add_controller_tracking_fallback_interpolation_duration(controller_tracking_fallback_interpolation_duration);
+  builder_.add_controller_tracking_fallback_pose_deadzone(controller_tracking_fallback_pose_deadzone);
+  builder_.add_controller_tracking_fallback_interpolation(controller_tracking_fallback_interpolation);
   builder_.add_controller_tracking_fallback(controller_tracking_fallback);
   builder_.add_send_velocity(send_velocity);
   builder_.add_enabled(enabled);

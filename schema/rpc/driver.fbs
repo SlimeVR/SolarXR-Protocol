@@ -7,12 +7,27 @@ table DriverSettingsRequest {}
 table DriverSettingsResponse {
     enabled: bool;
     send_velocity: bool;
+    /// Use hand trackers to override controller tracking when controller
+    /// tracking is lost or diverges too much from the hand tracker.
     controller_tracking_fallback: bool;
+    /// The maximum allowed range the real controller tracker's position
+    /// can diverge from the hand tracker before the override kicks in.
+    controller_tracking_fallback_pose_deadzone: float32;
+    /// Interpolate between the last good pose from the controller into
+    /// the pose from the hand tracker.
+    controller_tracking_fallback_interpolation: bool;
+    /// How long the interpolation should take (in seconds).
+    controller_tracking_fallback_interpolation_duration: float32;
 }
+
+/// See member descriptions in DriverSettingsResponse.
 table ChangeDriverSettingsRequest {
     enabled: bool;
     send_velocity: bool;
     controller_tracking_fallback: bool;
+    controller_tracking_fallback_pose_deadzone: float32;
+    controller_tracking_fallback_interpolation: bool;
+    controller_tracking_fallback_interpolation_duration: float32;
 }
 
 enum DriverConnectionState : ubyte {
