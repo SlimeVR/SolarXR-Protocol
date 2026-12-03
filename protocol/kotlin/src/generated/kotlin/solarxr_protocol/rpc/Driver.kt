@@ -24,7 +24,7 @@ public data class DriverSettingsResponse(
   public val controllerTrackingFallback: Boolean = false,
   public val controllerTrackingFallbackPoseDeadzone: Float = 0.0f,
   public val controllerTrackingFallbackInterpolation: Boolean = false,
-  public val controllerTrackingFallbackInterpolationDuration: Float = 0.0f,
+  public val controllerTrackingFallbackInterpolationRange: Float = 0.0f,
 ) : RpcMessage {
   public fun encode(builder: FlatBufferWriter): Int {
 
@@ -34,7 +34,7 @@ public data class DriverSettingsResponse(
     builder.addBoolean(2, controllerTrackingFallback, false)
     builder.addFloat(3, controllerTrackingFallbackPoseDeadzone, 0.0)
     builder.addBoolean(4, controllerTrackingFallbackInterpolation, false)
-    builder.addFloat(5, controllerTrackingFallbackInterpolationDuration, 0.0)
+    builder.addFloat(5, controllerTrackingFallbackInterpolationRange, 0.0)
     return builder.endTable()
   }
 
@@ -48,7 +48,7 @@ public data class DriverSettingsResponse(
       val __offset_controllerTrackingFallback = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
       val __offset_controllerTrackingFallbackPoseDeadzone = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
       val __offset_controllerTrackingFallbackInterpolation = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
-      val __offset_controllerTrackingFallbackInterpolationDuration = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_controllerTrackingFallbackInterpolationRange = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
 
       return DriverSettingsResponse(
               enabled = if (__offset_enabled != 0) bb.get(tableOffset + __offset_enabled) != 0.toByte() else false,
@@ -56,7 +56,7 @@ public data class DriverSettingsResponse(
               controllerTrackingFallback = if (__offset_controllerTrackingFallback != 0) bb.get(tableOffset + __offset_controllerTrackingFallback) != 0.toByte() else false,
               controllerTrackingFallbackPoseDeadzone = if (__offset_controllerTrackingFallbackPoseDeadzone != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackPoseDeadzone) else 0.0f,
               controllerTrackingFallbackInterpolation = if (__offset_controllerTrackingFallbackInterpolation != 0) bb.get(tableOffset + __offset_controllerTrackingFallbackInterpolation) != 0.toByte() else false,
-              controllerTrackingFallbackInterpolationDuration = if (__offset_controllerTrackingFallbackInterpolationDuration != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackInterpolationDuration) else 0.0f
+              controllerTrackingFallbackInterpolationRange = if (__offset_controllerTrackingFallbackInterpolationRange != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackInterpolationRange) else 0.0f
           )
     }
   }
@@ -71,7 +71,7 @@ public data class ChangeDriverSettingsRequest(
   public val controllerTrackingFallback: Boolean = false,
   public val controllerTrackingFallbackPoseDeadzone: Float = 0.0f,
   public val controllerTrackingFallbackInterpolation: Boolean = false,
-  public val controllerTrackingFallbackInterpolationDuration: Float = 0.0f,
+  public val controllerTrackingFallbackInterpolationRange: Float = 0.0f,
 ) : RpcMessage {
   public fun encode(builder: FlatBufferWriter): Int {
 
@@ -81,7 +81,7 @@ public data class ChangeDriverSettingsRequest(
     builder.addBoolean(2, controllerTrackingFallback, false)
     builder.addFloat(3, controllerTrackingFallbackPoseDeadzone, 0.0)
     builder.addBoolean(4, controllerTrackingFallbackInterpolation, false)
-    builder.addFloat(5, controllerTrackingFallbackInterpolationDuration, 0.0)
+    builder.addFloat(5, controllerTrackingFallbackInterpolationRange, 0.0)
     return builder.endTable()
   }
 
@@ -95,7 +95,7 @@ public data class ChangeDriverSettingsRequest(
       val __offset_controllerTrackingFallback = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
       val __offset_controllerTrackingFallbackPoseDeadzone = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
       val __offset_controllerTrackingFallbackInterpolation = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
-      val __offset_controllerTrackingFallbackInterpolationDuration = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_controllerTrackingFallbackInterpolationRange = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
 
       return ChangeDriverSettingsRequest(
               enabled = if (__offset_enabled != 0) bb.get(tableOffset + __offset_enabled) != 0.toByte() else false,
@@ -103,7 +103,7 @@ public data class ChangeDriverSettingsRequest(
               controllerTrackingFallback = if (__offset_controllerTrackingFallback != 0) bb.get(tableOffset + __offset_controllerTrackingFallback) != 0.toByte() else false,
               controllerTrackingFallbackPoseDeadzone = if (__offset_controllerTrackingFallbackPoseDeadzone != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackPoseDeadzone) else 0.0f,
               controllerTrackingFallbackInterpolation = if (__offset_controllerTrackingFallbackInterpolation != 0) bb.get(tableOffset + __offset_controllerTrackingFallbackInterpolation) != 0.toByte() else false,
-              controllerTrackingFallbackInterpolationDuration = if (__offset_controllerTrackingFallbackInterpolationDuration != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackInterpolationDuration) else 0.0f
+              controllerTrackingFallbackInterpolationRange = if (__offset_controllerTrackingFallbackInterpolationRange != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackInterpolationRange) else 0.0f
           )
     }
   }

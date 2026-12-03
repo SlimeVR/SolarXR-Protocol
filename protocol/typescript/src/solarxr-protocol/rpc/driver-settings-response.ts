@@ -42,7 +42,7 @@ controllerTrackingFallback():boolean {
 }
 
 /**
- * The maximum allowed range the real controller tracker's position
+ * The maximum allowed range the real controller's position
  * can diverge from the hand tracker before the override kicks in.
  */
 controllerTrackingFallbackPoseDeadzone():number {
@@ -60,9 +60,11 @@ controllerTrackingFallbackInterpolation():boolean {
 }
 
 /**
- * How long the interpolation should take (in seconds).
+ * The maximum allowed range interpolation may happen within; if the
+ * difference between the real controller's position and the hand tracker's
+ * is higher, interpolation will not be performed.
  */
-controllerTrackingFallbackInterpolationDuration():number {
+controllerTrackingFallbackInterpolationRange():number {
   const offset = this.bb!.__offset(this.bb_pos, 14);
   return offset ? this.bb!.readFloat32(this.bb_pos + offset) : 0.0;
 }
@@ -91,8 +93,8 @@ static addControllerTrackingFallbackInterpolation(builder:flatbuffers.Builder, c
   builder.addFieldInt8(4, +controllerTrackingFallbackInterpolation, +false);
 }
 
-static addControllerTrackingFallbackInterpolationDuration(builder:flatbuffers.Builder, controllerTrackingFallbackInterpolationDuration:number) {
-  builder.addFieldFloat32(5, controllerTrackingFallbackInterpolationDuration, 0.0);
+static addControllerTrackingFallbackInterpolationRange(builder:flatbuffers.Builder, controllerTrackingFallbackInterpolationRange:number) {
+  builder.addFieldFloat32(5, controllerTrackingFallbackInterpolationRange, 0.0);
 }
 
 static endDriverSettingsResponse(builder:flatbuffers.Builder):flatbuffers.Offset {
@@ -100,14 +102,14 @@ static endDriverSettingsResponse(builder:flatbuffers.Builder):flatbuffers.Offset
   return offset;
 }
 
-static createDriverSettingsResponse(builder:flatbuffers.Builder, enabled:boolean, sendVelocity:boolean, controllerTrackingFallback:boolean, controllerTrackingFallbackPoseDeadzone:number, controllerTrackingFallbackInterpolation:boolean, controllerTrackingFallbackInterpolationDuration:number):flatbuffers.Offset {
+static createDriverSettingsResponse(builder:flatbuffers.Builder, enabled:boolean, sendVelocity:boolean, controllerTrackingFallback:boolean, controllerTrackingFallbackPoseDeadzone:number, controllerTrackingFallbackInterpolation:boolean, controllerTrackingFallbackInterpolationRange:number):flatbuffers.Offset {
   DriverSettingsResponse.startDriverSettingsResponse(builder);
   DriverSettingsResponse.addEnabled(builder, enabled);
   DriverSettingsResponse.addSendVelocity(builder, sendVelocity);
   DriverSettingsResponse.addControllerTrackingFallback(builder, controllerTrackingFallback);
   DriverSettingsResponse.addControllerTrackingFallbackPoseDeadzone(builder, controllerTrackingFallbackPoseDeadzone);
   DriverSettingsResponse.addControllerTrackingFallbackInterpolation(builder, controllerTrackingFallbackInterpolation);
-  DriverSettingsResponse.addControllerTrackingFallbackInterpolationDuration(builder, controllerTrackingFallbackInterpolationDuration);
+  DriverSettingsResponse.addControllerTrackingFallbackInterpolationRange(builder, controllerTrackingFallbackInterpolationRange);
   return DriverSettingsResponse.endDriverSettingsResponse(builder);
 }
 
@@ -118,7 +120,7 @@ unpack(): DriverSettingsResponseT {
     this.controllerTrackingFallback(),
     this.controllerTrackingFallbackPoseDeadzone(),
     this.controllerTrackingFallbackInterpolation(),
-    this.controllerTrackingFallbackInterpolationDuration()
+    this.controllerTrackingFallbackInterpolationRange()
   );
 }
 
@@ -129,7 +131,7 @@ unpackTo(_o: DriverSettingsResponseT): void {
   _o.controllerTrackingFallback = this.controllerTrackingFallback();
   _o.controllerTrackingFallbackPoseDeadzone = this.controllerTrackingFallbackPoseDeadzone();
   _o.controllerTrackingFallbackInterpolation = this.controllerTrackingFallbackInterpolation();
-  _o.controllerTrackingFallbackInterpolationDuration = this.controllerTrackingFallbackInterpolationDuration();
+  _o.controllerTrackingFallbackInterpolationRange = this.controllerTrackingFallbackInterpolationRange();
 }
 }
 
@@ -140,7 +142,7 @@ constructor(
   public controllerTrackingFallback: boolean = false,
   public controllerTrackingFallbackPoseDeadzone: number = 0.0,
   public controllerTrackingFallbackInterpolation: boolean = false,
-  public controllerTrackingFallbackInterpolationDuration: number = 0.0
+  public controllerTrackingFallbackInterpolationRange: number = 0.0
 ){}
 
 
@@ -151,7 +153,7 @@ pack(builder:flatbuffers.Builder): flatbuffers.Offset {
     this.controllerTrackingFallback,
     this.controllerTrackingFallbackPoseDeadzone,
     this.controllerTrackingFallbackInterpolation,
-    this.controllerTrackingFallbackInterpolationDuration
+    this.controllerTrackingFallbackInterpolationRange
   );
 }
 }

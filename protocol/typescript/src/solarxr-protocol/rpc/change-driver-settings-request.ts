@@ -50,7 +50,7 @@ controllerTrackingFallbackInterpolation():boolean {
   return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
 }
 
-controllerTrackingFallbackInterpolationDuration():number {
+controllerTrackingFallbackInterpolationRange():number {
   const offset = this.bb!.__offset(this.bb_pos, 14);
   return offset ? this.bb!.readFloat32(this.bb_pos + offset) : 0.0;
 }
@@ -79,8 +79,8 @@ static addControllerTrackingFallbackInterpolation(builder:flatbuffers.Builder, c
   builder.addFieldInt8(4, +controllerTrackingFallbackInterpolation, +false);
 }
 
-static addControllerTrackingFallbackInterpolationDuration(builder:flatbuffers.Builder, controllerTrackingFallbackInterpolationDuration:number) {
-  builder.addFieldFloat32(5, controllerTrackingFallbackInterpolationDuration, 0.0);
+static addControllerTrackingFallbackInterpolationRange(builder:flatbuffers.Builder, controllerTrackingFallbackInterpolationRange:number) {
+  builder.addFieldFloat32(5, controllerTrackingFallbackInterpolationRange, 0.0);
 }
 
 static endChangeDriverSettingsRequest(builder:flatbuffers.Builder):flatbuffers.Offset {
@@ -88,14 +88,14 @@ static endChangeDriverSettingsRequest(builder:flatbuffers.Builder):flatbuffers.O
   return offset;
 }
 
-static createChangeDriverSettingsRequest(builder:flatbuffers.Builder, enabled:boolean, sendVelocity:boolean, controllerTrackingFallback:boolean, controllerTrackingFallbackPoseDeadzone:number, controllerTrackingFallbackInterpolation:boolean, controllerTrackingFallbackInterpolationDuration:number):flatbuffers.Offset {
+static createChangeDriverSettingsRequest(builder:flatbuffers.Builder, enabled:boolean, sendVelocity:boolean, controllerTrackingFallback:boolean, controllerTrackingFallbackPoseDeadzone:number, controllerTrackingFallbackInterpolation:boolean, controllerTrackingFallbackInterpolationRange:number):flatbuffers.Offset {
   ChangeDriverSettingsRequest.startChangeDriverSettingsRequest(builder);
   ChangeDriverSettingsRequest.addEnabled(builder, enabled);
   ChangeDriverSettingsRequest.addSendVelocity(builder, sendVelocity);
   ChangeDriverSettingsRequest.addControllerTrackingFallback(builder, controllerTrackingFallback);
   ChangeDriverSettingsRequest.addControllerTrackingFallbackPoseDeadzone(builder, controllerTrackingFallbackPoseDeadzone);
   ChangeDriverSettingsRequest.addControllerTrackingFallbackInterpolation(builder, controllerTrackingFallbackInterpolation);
-  ChangeDriverSettingsRequest.addControllerTrackingFallbackInterpolationDuration(builder, controllerTrackingFallbackInterpolationDuration);
+  ChangeDriverSettingsRequest.addControllerTrackingFallbackInterpolationRange(builder, controllerTrackingFallbackInterpolationRange);
   return ChangeDriverSettingsRequest.endChangeDriverSettingsRequest(builder);
 }
 
@@ -106,7 +106,7 @@ unpack(): ChangeDriverSettingsRequestT {
     this.controllerTrackingFallback(),
     this.controllerTrackingFallbackPoseDeadzone(),
     this.controllerTrackingFallbackInterpolation(),
-    this.controllerTrackingFallbackInterpolationDuration()
+    this.controllerTrackingFallbackInterpolationRange()
   );
 }
 
@@ -117,7 +117,7 @@ unpackTo(_o: ChangeDriverSettingsRequestT): void {
   _o.controllerTrackingFallback = this.controllerTrackingFallback();
   _o.controllerTrackingFallbackPoseDeadzone = this.controllerTrackingFallbackPoseDeadzone();
   _o.controllerTrackingFallbackInterpolation = this.controllerTrackingFallbackInterpolation();
-  _o.controllerTrackingFallbackInterpolationDuration = this.controllerTrackingFallbackInterpolationDuration();
+  _o.controllerTrackingFallbackInterpolationRange = this.controllerTrackingFallbackInterpolationRange();
 }
 }
 
@@ -128,7 +128,7 @@ constructor(
   public controllerTrackingFallback: boolean = false,
   public controllerTrackingFallbackPoseDeadzone: number = 0.0,
   public controllerTrackingFallbackInterpolation: boolean = false,
-  public controllerTrackingFallbackInterpolationDuration: number = 0.0
+  public controllerTrackingFallbackInterpolationRange: number = 0.0
 ){}
 
 
@@ -139,7 +139,7 @@ pack(builder:flatbuffers.Builder): flatbuffers.Offset {
     this.controllerTrackingFallback,
     this.controllerTrackingFallbackPoseDeadzone,
     this.controllerTrackingFallbackInterpolation,
-    this.controllerTrackingFallbackInterpolationDuration
+    this.controllerTrackingFallbackInterpolationRange
   );
 }
 }

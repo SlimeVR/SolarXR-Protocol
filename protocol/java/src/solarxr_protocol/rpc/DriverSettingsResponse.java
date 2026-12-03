@@ -23,7 +23,7 @@ public final class DriverSettingsResponse extends Table {
    */
   public boolean controllerTrackingFallback() { int o = __offset(8); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
   /**
-   * The maximum allowed range the real controller tracker's position
+   * The maximum allowed range the real controller's position
    * can diverge from the hand tracker before the override kicks in.
    */
   public float controllerTrackingFallbackPoseDeadzone() { int o = __offset(10); return o != 0 ? bb.getFloat(o + bb_pos) : 0.0f; }
@@ -33,9 +33,11 @@ public final class DriverSettingsResponse extends Table {
    */
   public boolean controllerTrackingFallbackInterpolation() { int o = __offset(12); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
   /**
-   * How long the interpolation should take (in seconds).
+   * The maximum allowed range interpolation may happen within; if the
+   * difference between the real controller's position and the hand tracker's
+   * is higher, interpolation will not be performed.
    */
-  public float controllerTrackingFallbackInterpolationDuration() { int o = __offset(14); return o != 0 ? bb.getFloat(o + bb_pos) : 0.0f; }
+  public float controllerTrackingFallbackInterpolationRange() { int o = __offset(14); return o != 0 ? bb.getFloat(o + bb_pos) : 0.0f; }
 
   public static int createDriverSettingsResponse(FlatBufferBuilder builder,
       boolean enabled,
@@ -43,9 +45,9 @@ public final class DriverSettingsResponse extends Table {
       boolean controllerTrackingFallback,
       float controllerTrackingFallbackPoseDeadzone,
       boolean controllerTrackingFallbackInterpolation,
-      float controllerTrackingFallbackInterpolationDuration) {
+      float controllerTrackingFallbackInterpolationRange) {
     builder.startTable(6);
-    DriverSettingsResponse.addControllerTrackingFallbackInterpolationDuration(builder, controllerTrackingFallbackInterpolationDuration);
+    DriverSettingsResponse.addControllerTrackingFallbackInterpolationRange(builder, controllerTrackingFallbackInterpolationRange);
     DriverSettingsResponse.addControllerTrackingFallbackPoseDeadzone(builder, controllerTrackingFallbackPoseDeadzone);
     DriverSettingsResponse.addControllerTrackingFallbackInterpolation(builder, controllerTrackingFallbackInterpolation);
     DriverSettingsResponse.addControllerTrackingFallback(builder, controllerTrackingFallback);
@@ -60,7 +62,7 @@ public final class DriverSettingsResponse extends Table {
   public static void addControllerTrackingFallback(FlatBufferBuilder builder, boolean controllerTrackingFallback) { builder.addBoolean(2, controllerTrackingFallback, false); }
   public static void addControllerTrackingFallbackPoseDeadzone(FlatBufferBuilder builder, float controllerTrackingFallbackPoseDeadzone) { builder.addFloat(3, controllerTrackingFallbackPoseDeadzone, 0.0f); }
   public static void addControllerTrackingFallbackInterpolation(FlatBufferBuilder builder, boolean controllerTrackingFallbackInterpolation) { builder.addBoolean(4, controllerTrackingFallbackInterpolation, false); }
-  public static void addControllerTrackingFallbackInterpolationDuration(FlatBufferBuilder builder, float controllerTrackingFallbackInterpolationDuration) { builder.addFloat(5, controllerTrackingFallbackInterpolationDuration, 0.0f); }
+  public static void addControllerTrackingFallbackInterpolationRange(FlatBufferBuilder builder, float controllerTrackingFallbackInterpolationRange) { builder.addFloat(5, controllerTrackingFallbackInterpolationRange, 0.0f); }
   public static int endDriverSettingsResponse(FlatBufferBuilder builder) {
     int o = builder.endTable();
     return o;
@@ -88,8 +90,8 @@ public final class DriverSettingsResponse extends Table {
     _o.setControllerTrackingFallbackPoseDeadzone(_oControllerTrackingFallbackPoseDeadzone);
     boolean _oControllerTrackingFallbackInterpolation = controllerTrackingFallbackInterpolation();
     _o.setControllerTrackingFallbackInterpolation(_oControllerTrackingFallbackInterpolation);
-    float _oControllerTrackingFallbackInterpolationDuration = controllerTrackingFallbackInterpolationDuration();
-    _o.setControllerTrackingFallbackInterpolationDuration(_oControllerTrackingFallbackInterpolationDuration);
+    float _oControllerTrackingFallbackInterpolationRange = controllerTrackingFallbackInterpolationRange();
+    _o.setControllerTrackingFallbackInterpolationRange(_oControllerTrackingFallbackInterpolationRange);
   }
   public static int pack(FlatBufferBuilder builder, DriverSettingsResponseT _o) {
     if (_o == null) return 0;
@@ -100,7 +102,7 @@ public final class DriverSettingsResponse extends Table {
       _o.getControllerTrackingFallback(),
       _o.getControllerTrackingFallbackPoseDeadzone(),
       _o.getControllerTrackingFallbackInterpolation(),
-      _o.getControllerTrackingFallbackInterpolationDuration());
+      _o.getControllerTrackingFallbackInterpolationRange());
   }
 }
 

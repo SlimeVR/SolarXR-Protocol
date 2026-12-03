@@ -31,7 +31,7 @@ impl<'a> ChangeDriverSettingsRequest<'a> {
   pub const VT_CONTROLLER_TRACKING_FALLBACK: flatbuffers::VOffsetT = 8;
   pub const VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE: flatbuffers::VOffsetT = 10;
   pub const VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION: flatbuffers::VOffsetT = 12;
-  pub const VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION: flatbuffers::VOffsetT = 14;
+  pub const VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_RANGE: flatbuffers::VOffsetT = 14;
 
   #[inline]
   pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
@@ -43,7 +43,7 @@ impl<'a> ChangeDriverSettingsRequest<'a> {
     args: &'args ChangeDriverSettingsRequestArgs
   ) -> flatbuffers::WIPOffset<ChangeDriverSettingsRequest<'bldr>> {
     let mut builder = ChangeDriverSettingsRequestBuilder::new(_fbb);
-    builder.add_controller_tracking_fallback_interpolation_duration(args.controller_tracking_fallback_interpolation_duration);
+    builder.add_controller_tracking_fallback_interpolation_range(args.controller_tracking_fallback_interpolation_range);
     builder.add_controller_tracking_fallback_pose_deadzone(args.controller_tracking_fallback_pose_deadzone);
     builder.add_controller_tracking_fallback_interpolation(args.controller_tracking_fallback_interpolation);
     builder.add_controller_tracking_fallback(args.controller_tracking_fallback);
@@ -89,11 +89,11 @@ impl<'a> ChangeDriverSettingsRequest<'a> {
     unsafe { self._tab.get::<bool>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, Some(false)).unwrap()}
   }
   #[inline]
-  pub fn controller_tracking_fallback_interpolation_duration(&self) -> f32 {
+  pub fn controller_tracking_fallback_interpolation_range(&self) -> f32 {
     // Safety:
     // Created from valid Table for this object
     // which contains a valid value in this slot
-    unsafe { self._tab.get::<f32>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, Some(0.0)).unwrap()}
+    unsafe { self._tab.get::<f32>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_RANGE, Some(0.0)).unwrap()}
   }
 }
 
@@ -109,7 +109,7 @@ impl flatbuffers::Verifiable for ChangeDriverSettingsRequest<'_> {
      .visit_field::<bool>("controller_tracking_fallback", Self::VT_CONTROLLER_TRACKING_FALLBACK, false)?
      .visit_field::<f32>("controller_tracking_fallback_pose_deadzone", Self::VT_CONTROLLER_TRACKING_FALLBACK_POSE_DEADZONE, false)?
      .visit_field::<bool>("controller_tracking_fallback_interpolation", Self::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, false)?
-     .visit_field::<f32>("controller_tracking_fallback_interpolation_duration", Self::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, false)?
+     .visit_field::<f32>("controller_tracking_fallback_interpolation_range", Self::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_RANGE, false)?
      .finish();
     Ok(())
   }
@@ -120,7 +120,7 @@ pub struct ChangeDriverSettingsRequestArgs {
     pub controller_tracking_fallback: bool,
     pub controller_tracking_fallback_pose_deadzone: f32,
     pub controller_tracking_fallback_interpolation: bool,
-    pub controller_tracking_fallback_interpolation_duration: f32,
+    pub controller_tracking_fallback_interpolation_range: f32,
 }
 impl<'a> Default for ChangeDriverSettingsRequestArgs {
   #[inline]
@@ -131,7 +131,7 @@ impl<'a> Default for ChangeDriverSettingsRequestArgs {
       controller_tracking_fallback: false,
       controller_tracking_fallback_pose_deadzone: 0.0,
       controller_tracking_fallback_interpolation: false,
-      controller_tracking_fallback_interpolation_duration: 0.0,
+      controller_tracking_fallback_interpolation_range: 0.0,
     }
   }
 }
@@ -162,8 +162,8 @@ impl<'a: 'b, 'b> ChangeDriverSettingsRequestBuilder<'a, 'b> {
     self.fbb_.push_slot::<bool>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION, controller_tracking_fallback_interpolation, false);
   }
   #[inline]
-  pub fn add_controller_tracking_fallback_interpolation_duration(&mut self, controller_tracking_fallback_interpolation_duration: f32) {
-    self.fbb_.push_slot::<f32>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_DURATION, controller_tracking_fallback_interpolation_duration, 0.0);
+  pub fn add_controller_tracking_fallback_interpolation_range(&mut self, controller_tracking_fallback_interpolation_range: f32) {
+    self.fbb_.push_slot::<f32>(ChangeDriverSettingsRequest::VT_CONTROLLER_TRACKING_FALLBACK_INTERPOLATION_RANGE, controller_tracking_fallback_interpolation_range, 0.0);
   }
   #[inline]
   pub fn new(_fbb: &'b mut flatbuffers::FlatBufferBuilder<'a>) -> ChangeDriverSettingsRequestBuilder<'a, 'b> {
@@ -188,7 +188,7 @@ impl core::fmt::Debug for ChangeDriverSettingsRequest<'_> {
       ds.field("controller_tracking_fallback", &self.controller_tracking_fallback());
       ds.field("controller_tracking_fallback_pose_deadzone", &self.controller_tracking_fallback_pose_deadzone());
       ds.field("controller_tracking_fallback_interpolation", &self.controller_tracking_fallback_interpolation());
-      ds.field("controller_tracking_fallback_interpolation_duration", &self.controller_tracking_fallback_interpolation_duration());
+      ds.field("controller_tracking_fallback_interpolation_range", &self.controller_tracking_fallback_interpolation_range());
       ds.finish()
   }
 }

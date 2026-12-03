@@ -13,7 +13,7 @@ public class ChangeDriverSettingsRequestT {
   private boolean controllerTrackingFallback;
   private float controllerTrackingFallbackPoseDeadzone;
   private boolean controllerTrackingFallbackInterpolation;
-  private float controllerTrackingFallbackInterpolationDuration;
+  private float controllerTrackingFallbackInterpolationRange;
 
   public boolean getEnabled() { return enabled; }
 
@@ -35,9 +35,9 @@ public class ChangeDriverSettingsRequestT {
 
   public void setControllerTrackingFallbackInterpolation(boolean controllerTrackingFallbackInterpolation) { this.controllerTrackingFallbackInterpolation = controllerTrackingFallbackInterpolation; }
 
-  public float getControllerTrackingFallbackInterpolationDuration() { return controllerTrackingFallbackInterpolationDuration; }
+  public float getControllerTrackingFallbackInterpolationRange() { return controllerTrackingFallbackInterpolationRange; }
 
-  public void setControllerTrackingFallbackInterpolationDuration(float controllerTrackingFallbackInterpolationDuration) { this.controllerTrackingFallbackInterpolationDuration = controllerTrackingFallbackInterpolationDuration; }
+  public void setControllerTrackingFallbackInterpolationRange(float controllerTrackingFallbackInterpolationRange) { this.controllerTrackingFallbackInterpolationRange = controllerTrackingFallbackInterpolationRange; }
 
 
   public ChangeDriverSettingsRequestT() {
@@ -46,7 +46,7 @@ public class ChangeDriverSettingsRequestT {
     this.controllerTrackingFallback = false;
     this.controllerTrackingFallbackPoseDeadzone = 0.0f;
     this.controllerTrackingFallbackInterpolation = false;
-    this.controllerTrackingFallbackInterpolationDuration = 0.0f;
+    this.controllerTrackingFallbackInterpolationRange = 0.0f;
   }
 }
 
