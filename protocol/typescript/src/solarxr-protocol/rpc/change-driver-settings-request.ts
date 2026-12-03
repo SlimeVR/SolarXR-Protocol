@@ -4,6 +4,9 @@ import * as flatbuffers from 'flatbuffers';
 
 
 
+/**
+ * See member descriptions in DriverSettingsResponse.
+ */
 export class ChangeDriverSettingsRequest implements flatbuffers.IUnpackableObject<ChangeDriverSettingsRequestT> {
   bb: flatbuffers.ByteBuffer|null = null;
   bb_pos = 0;
@@ -32,8 +35,28 @@ sendVelocity():boolean {
   return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
 }
 
+controllerTrackingFallback():boolean {
+  const offset = this.bb!.__offset(this.bb_pos, 8);
+  return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
+}
+
+controllerTrackingFallbackPoseDeadzone():number {
+  const offset = this.bb!.__offset(this.bb_pos, 10);
+  return offset ? this.bb!.readFloat32(this.bb_pos + offset) : 0.0;
+}
+
+controllerTrackingFallbackInterpolation():boolean {
+  const offset = this.bb!.__offset(this.bb_pos, 12);
+  return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
+}
+
+controllerTrackingFallbackInterpolationRange():number {
+  const offset = this.bb!.__offset(this.bb_pos, 14);
+  return offset ? this.bb!.readFloat32(this.bb_pos + offset) : 0.0;
+}
+
 static startChangeDriverSettingsRequest(builder:flatbuffers.Builder) {
-  builder.startObject(2);
+  builder.startObject(6);
 }
 
 static addEnabled(builder:flatbuffers.Builder, enabled:boolean) {
@@ -44,22 +67,46 @@ static addSendVelocity(builder:flatbuffers.Builder, sendVelocity:boolean) {
   builder.addFieldInt8(1, +sendVelocity, +false);
 }
 
+static addControllerTrackingFallback(builder:flatbuffers.Builder, controllerTrackingFallback:boolean) {
+  builder.addFieldInt8(2, +controllerTrackingFallback, +false);
+}
+
+static addControllerTrackingFallbackPoseDeadzone(builder:flatbuffers.Builder, controllerTrackingFallbackPoseDeadzone:number) {
+  builder.addFieldFloat32(3, controllerTrackingFallbackPoseDeadzone, 0.0);
+}
+
+static addControllerTrackingFallbackInterpolation(builder:flatbuffers.Builder, controllerTrackingFallbackInterpolation:boolean) {
+  builder.addFieldInt8(4, +controllerTrackingFallbackInterpolation, +false);
+}
+
+static addControllerTrackingFallbackInterpolationRange(builder:flatbuffers.Builder, controllerTrackingFallbackInterpolationRange:number) {
+  builder.addFieldFloat32(5, controllerTrackingFallbackInterpolationRange, 0.0);
+}
+
 static endChangeDriverSettingsRequest(builder:flatbuffers.Builder):flatbuffers.Offset {
   const offset = builder.endObject();
   return offset;
 }
 
-static createChangeDriverSettingsRequest(builder:flatbuffers.Builder, enabled:boolean, sendVelocity:boolean):flatbuffers.Offset {
+static createChangeDriverSettingsRequest(builder:flatbuffers.Builder, enabled:boolean, sendVelocity:boolean, controllerTrackingFallback:boolean, controllerTrackingFallbackPoseDeadzone:number, controllerTrackingFallbackInterpolation:boolean, controllerTrackingFallbackInterpolationRange:number):flatbuffers.Offset {
   ChangeDriverSettingsRequest.startChangeDriverSettingsRequest(builder);
   ChangeDriverSettingsRequest.addEnabled(builder, enabled);
   ChangeDriverSettingsRequest.addSendVelocity(builder, sendVelocity);
+  ChangeDriverSettingsRequest.addControllerTrackingFallback(builder, controllerTrackingFallback);
+  ChangeDriverSettingsRequest.addControllerTrackingFallbackPoseDeadzone(builder, controllerTrackingFallbackPoseDeadzone);
+  ChangeDriverSettingsRequest.addControllerTrackingFallbackInterpolation(builder, controllerTrackingFallbackInterpolation);
+  ChangeDriverSettingsRequest.addControllerTrackingFallbackInterpolationRange(builder, controllerTrackingFallbackInterpolationRange);
   return ChangeDriverSettingsRequest.endChangeDriverSettingsRequest(builder);
 }
 
 unpack(): ChangeDriverSettingsRequestT {
   return new ChangeDriverSettingsRequestT(
     this.enabled(),
-    this.sendVelocity()
+    this.sendVelocity(),
+    this.controllerTrackingFallback(),
+    this.controllerTrackingFallbackPoseDeadzone(),
+    this.controllerTrackingFallbackInterpolation(),
+    this.controllerTrackingFallbackInterpolationRange()
   );
 }
 
@@ -67,20 +114,32 @@ unpack(): ChangeDriverSettingsRequestT {
 unpackTo(_o: ChangeDriverSettingsRequestT): void {
   _o.enabled = this.enabled();
   _o.sendVelocity = this.sendVelocity();
+  _o.controllerTrackingFallback = this.controllerTrackingFallback();
+  _o.controllerTrackingFallbackPoseDeadzone = this.controllerTrackingFallbackPoseDeadzone();
+  _o.controllerTrackingFallbackInterpolation = this.controllerTrackingFallbackInterpolation();
+  _o.controllerTrackingFallbackInterpolationRange = this.controllerTrackingFallbackInterpolationRange();
 }
 }
 
 export class ChangeDriverSettingsRequestT implements flatbuffers.IGeneratedObject {
 constructor(
   public enabled: boolean = false,
-  public sendVelocity: boolean = false
+  public sendVelocity: boolean = false,
+  public controllerTrackingFallback: boolean = false,
+  public controllerTrackingFallbackPoseDeadzone: number = 0.0,
+  public controllerTrackingFallbackInterpolation: boolean = false,
+  public controllerTrackingFallbackInterpolationRange: number = 0.0
 ){}
 
 
 pack(builder:flatbuffers.Builder): flatbuffers.Offset {
   return ChangeDriverSettingsRequest.createChangeDriverSettingsRequest(builder,
     this.enabled,
-    this.sendVelocity
+    this.sendVelocity,
+    this.controllerTrackingFallback,
+    this.controllerTrackingFallbackPoseDeadzone,
+    this.controllerTrackingFallbackInterpolation,
+    this.controllerTrackingFallbackInterpolationRange
   );
 }
 }
