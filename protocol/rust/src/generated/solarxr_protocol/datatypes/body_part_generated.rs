@@ -12,10 +12,10 @@ use super::*;
 #[deprecated(since = "2.0.0", note = "Use associated constants instead. This will no longer be generated in 2021.")]
 pub const ENUM_MIN_BODY_PART: u8 = 0;
 #[deprecated(since = "2.0.0", note = "Use associated constants instead. This will no longer be generated in 2021.")]
-pub const ENUM_MAX_BODY_PART: u8 = 72;
+pub const ENUM_MAX_BODY_PART: u8 = 90;
 #[deprecated(since = "2.0.0", note = "Use associated constants instead. This will no longer be generated in 2021.")]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_BODY_PART: [BodyPart; 73] = [
+pub const ENUM_VALUES_BODY_PART: [BodyPart; 91] = [
   BodyPart::NONE,
   BodyPart::HEAD,
   BodyPart::NECK,
@@ -89,6 +89,24 @@ pub const ENUM_VALUES_BODY_PART: [BodyPart; 73] = [
   BodyPart::TAIL_4,
   BodyPart::TAIL_5,
   BodyPart::TAIL_6,
+  BodyPart::HAIR_CENTER_1,
+  BodyPart::HAIR_CENTER_2,
+  BodyPart::HAIR_CENTER_3,
+  BodyPart::HAIR_CENTER_4,
+  BodyPart::HAIR_CENTER_5,
+  BodyPart::HAIR_CENTER_6,
+  BodyPart::HAIR_LEFT_1,
+  BodyPart::HAIR_LEFT_2,
+  BodyPart::HAIR_LEFT_3,
+  BodyPart::HAIR_LEFT_4,
+  BodyPart::HAIR_LEFT_5,
+  BodyPart::HAIR_LEFT_6,
+  BodyPart::HAIR_RIGHT_1,
+  BodyPart::HAIR_RIGHT_2,
+  BodyPart::HAIR_RIGHT_3,
+  BodyPart::HAIR_RIGHT_4,
+  BodyPart::HAIR_RIGHT_5,
+  BodyPart::HAIR_RIGHT_6,
 ];
 
 /// Different parts of the body. Maps to each possible bone in the skeleton.
@@ -171,9 +189,27 @@ impl BodyPart {
   pub const TAIL_4: Self = Self(70);
   pub const TAIL_5: Self = Self(71);
   pub const TAIL_6: Self = Self(72);
+  pub const HAIR_CENTER_1: Self = Self(73);
+  pub const HAIR_CENTER_2: Self = Self(74);
+  pub const HAIR_CENTER_3: Self = Self(75);
+  pub const HAIR_CENTER_4: Self = Self(76);
+  pub const HAIR_CENTER_5: Self = Self(77);
+  pub const HAIR_CENTER_6: Self = Self(78);
+  pub const HAIR_LEFT_1: Self = Self(79);
+  pub const HAIR_LEFT_2: Self = Self(80);
+  pub const HAIR_LEFT_3: Self = Self(81);
+  pub const HAIR_LEFT_4: Self = Self(82);
+  pub const HAIR_LEFT_5: Self = Self(83);
+  pub const HAIR_LEFT_6: Self = Self(84);
+  pub const HAIR_RIGHT_1: Self = Self(85);
+  pub const HAIR_RIGHT_2: Self = Self(86);
+  pub const HAIR_RIGHT_3: Self = Self(87);
+  pub const HAIR_RIGHT_4: Self = Self(88);
+  pub const HAIR_RIGHT_5: Self = Self(89);
+  pub const HAIR_RIGHT_6: Self = Self(90);
 
   pub const ENUM_MIN: u8 = 0;
-  pub const ENUM_MAX: u8 = 72;
+  pub const ENUM_MAX: u8 = 90;
   pub const ENUM_VALUES: &'static [Self] = &[
     Self::NONE,
     Self::HEAD,
@@ -248,6 +284,24 @@ impl BodyPart {
     Self::TAIL_4,
     Self::TAIL_5,
     Self::TAIL_6,
+    Self::HAIR_CENTER_1,
+    Self::HAIR_CENTER_2,
+    Self::HAIR_CENTER_3,
+    Self::HAIR_CENTER_4,
+    Self::HAIR_CENTER_5,
+    Self::HAIR_CENTER_6,
+    Self::HAIR_LEFT_1,
+    Self::HAIR_LEFT_2,
+    Self::HAIR_LEFT_3,
+    Self::HAIR_LEFT_4,
+    Self::HAIR_LEFT_5,
+    Self::HAIR_LEFT_6,
+    Self::HAIR_RIGHT_1,
+    Self::HAIR_RIGHT_2,
+    Self::HAIR_RIGHT_3,
+    Self::HAIR_RIGHT_4,
+    Self::HAIR_RIGHT_5,
+    Self::HAIR_RIGHT_6,
   ];
   /// Returns the variant's name or "" if unknown.
   pub fn variant_name(self) -> Option<&'static str> {
@@ -325,6 +379,24 @@ impl BodyPart {
       Self::TAIL_4 => Some("TAIL_4"),
       Self::TAIL_5 => Some("TAIL_5"),
       Self::TAIL_6 => Some("TAIL_6"),
+      Self::HAIR_CENTER_1 => Some("HAIR_CENTER_1"),
+      Self::HAIR_CENTER_2 => Some("HAIR_CENTER_2"),
+      Self::HAIR_CENTER_3 => Some("HAIR_CENTER_3"),
+      Self::HAIR_CENTER_4 => Some("HAIR_CENTER_4"),
+      Self::HAIR_CENTER_5 => Some("HAIR_CENTER_5"),
+      Self::HAIR_CENTER_6 => Some("HAIR_CENTER_6"),
+      Self::HAIR_LEFT_1 => Some("HAIR_LEFT_1"),
+      Self::HAIR_LEFT_2 => Some("HAIR_LEFT_2"),
+      Self::HAIR_LEFT_3 => Some("HAIR_LEFT_3"),
+      Self::HAIR_LEFT_4 => Some("HAIR_LEFT_4"),
+      Self::HAIR_LEFT_5 => Some("HAIR_LEFT_5"),
+      Self::HAIR_LEFT_6 => Some("HAIR_LEFT_6"),
+      Self::HAIR_RIGHT_1 => Some("HAIR_RIGHT_1"),
+      Self::HAIR_RIGHT_2 => Some("HAIR_RIGHT_2"),
+      Self::HAIR_RIGHT_3 => Some("HAIR_RIGHT_3"),
+      Self::HAIR_RIGHT_4 => Some("HAIR_RIGHT_4"),
+      Self::HAIR_RIGHT_5 => Some("HAIR_RIGHT_5"),
+      Self::HAIR_RIGHT_6 => Some("HAIR_RIGHT_6"),
       _ => None,
     }
   }

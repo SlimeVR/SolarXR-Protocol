@@ -945,11 +945,29 @@ enum class BodyPart : uint8_t {
   TAIL_4 = 70,
   TAIL_5 = 71,
   TAIL_6 = 72,
+  HAIR_CENTER_1 = 73,
+  HAIR_CENTER_2 = 74,
+  HAIR_CENTER_3 = 75,
+  HAIR_CENTER_4 = 76,
+  HAIR_CENTER_5 = 77,
+  HAIR_CENTER_6 = 78,
+  HAIR_LEFT_1 = 79,
+  HAIR_LEFT_2 = 80,
+  HAIR_LEFT_3 = 81,
+  HAIR_LEFT_4 = 82,
+  HAIR_LEFT_5 = 83,
+  HAIR_LEFT_6 = 84,
+  HAIR_RIGHT_1 = 85,
+  HAIR_RIGHT_2 = 86,
+  HAIR_RIGHT_3 = 87,
+  HAIR_RIGHT_4 = 88,
+  HAIR_RIGHT_5 = 89,
+  HAIR_RIGHT_6 = 90,
   MIN = NONE,
-  MAX = TAIL_6
+  MAX = HAIR_RIGHT_6
 };
 
-inline const BodyPart (&EnumValuesBodyPart())[73] {
+inline const BodyPart (&EnumValuesBodyPart())[91] {
   static const BodyPart values[] = {
     BodyPart::NONE,
     BodyPart::HEAD,
@@ -1023,13 +1041,31 @@ inline const BodyPart (&EnumValuesBodyPart())[73] {
     BodyPart::TAIL_3,
     BodyPart::TAIL_4,
     BodyPart::TAIL_5,
-    BodyPart::TAIL_6
+    BodyPart::TAIL_6,
+    BodyPart::HAIR_CENTER_1,
+    BodyPart::HAIR_CENTER_2,
+    BodyPart::HAIR_CENTER_3,
+    BodyPart::HAIR_CENTER_4,
+    BodyPart::HAIR_CENTER_5,
+    BodyPart::HAIR_CENTER_6,
+    BodyPart::HAIR_LEFT_1,
+    BodyPart::HAIR_LEFT_2,
+    BodyPart::HAIR_LEFT_3,
+    BodyPart::HAIR_LEFT_4,
+    BodyPart::HAIR_LEFT_5,
+    BodyPart::HAIR_LEFT_6,
+    BodyPart::HAIR_RIGHT_1,
+    BodyPart::HAIR_RIGHT_2,
+    BodyPart::HAIR_RIGHT_3,
+    BodyPart::HAIR_RIGHT_4,
+    BodyPart::HAIR_RIGHT_5,
+    BodyPart::HAIR_RIGHT_6
   };
   return values;
 }
 
 inline const char * const *EnumNamesBodyPart() {
-  static const char * const names[74] = {
+  static const char * const names[92] = {
     "NONE",
     "HEAD",
     "NECK",
@@ -1103,13 +1139,31 @@ inline const char * const *EnumNamesBodyPart() {
     "TAIL_4",
     "TAIL_5",
     "TAIL_6",
+    "HAIR_CENTER_1",
+    "HAIR_CENTER_2",
+    "HAIR_CENTER_3",
+    "HAIR_CENTER_4",
+    "HAIR_CENTER_5",
+    "HAIR_CENTER_6",
+    "HAIR_LEFT_1",
+    "HAIR_LEFT_2",
+    "HAIR_LEFT_3",
+    "HAIR_LEFT_4",
+    "HAIR_LEFT_5",
+    "HAIR_LEFT_6",
+    "HAIR_RIGHT_1",
+    "HAIR_RIGHT_2",
+    "HAIR_RIGHT_3",
+    "HAIR_RIGHT_4",
+    "HAIR_RIGHT_5",
+    "HAIR_RIGHT_6",
     nullptr
   };
   return names;
 }
 
 inline const char *EnumNameBodyPart(BodyPart e) {
-  if (flatbuffers::IsOutRange(e, BodyPart::NONE, BodyPart::TAIL_6)) return "";
+  if (flatbuffers::IsOutRange(e, BodyPart::NONE, BodyPart::HAIR_RIGHT_6)) return "";
   const size_t index = static_cast<size_t>(e);
   return EnumNamesBodyPart()[index];
 }
