@@ -47,13 +47,18 @@ trackerModelOk():boolean {
   return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
 }
 
-avatarMeasurementTypeOk():boolean {
+spineModeOk():boolean {
   const offset = this.bb!.__offset(this.bb_pos, 14);
   return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
 }
 
+avatarMeasurementTypeOk():boolean {
+  const offset = this.bb!.__offset(this.bb_pos, 16);
+  return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
+}
+
 static startVRCConfigValidity(builder:flatbuffers.Builder) {
-  builder.startObject(6);
+  builder.startObject(7);
 }
 
 static addLegacyModeOk(builder:flatbuffers.Builder, legacyModeOk:boolean) {
@@ -76,8 +81,12 @@ static addTrackerModelOk(builder:flatbuffers.Builder, trackerModelOk:boolean) {
   builder.addFieldInt8(4, +trackerModelOk, +false);
 }
 
+static addSpineModeOk(builder:flatbuffers.Builder, spineModeOk:boolean) {
+  builder.addFieldInt8(5, +spineModeOk, +false);
+}
+
 static addAvatarMeasurementTypeOk(builder:flatbuffers.Builder, avatarMeasurementTypeOk:boolean) {
-  builder.addFieldInt8(5, +avatarMeasurementTypeOk, +false);
+  builder.addFieldInt8(6, +avatarMeasurementTypeOk, +false);
 }
 
 static endVRCConfigValidity(builder:flatbuffers.Builder):flatbuffers.Offset {
@@ -85,13 +94,14 @@ static endVRCConfigValidity(builder:flatbuffers.Builder):flatbuffers.Offset {
   return offset;
 }
 
-static createVRCConfigValidity(builder:flatbuffers.Builder, legacyModeOk:boolean, shoulderTrackingOk:boolean, userHeightOk:boolean, calibrationVisualsOk:boolean, trackerModelOk:boolean, avatarMeasurementTypeOk:boolean):flatbuffers.Offset {
+static createVRCConfigValidity(builder:flatbuffers.Builder, legacyModeOk:boolean, shoulderTrackingOk:boolean, userHeightOk:boolean, calibrationVisualsOk:boolean, trackerModelOk:boolean, spineModeOk:boolean, avatarMeasurementTypeOk:boolean):flatbuffers.Offset {
   VRCConfigValidity.startVRCConfigValidity(builder);
   VRCConfigValidity.addLegacyModeOk(builder, legacyModeOk);
   VRCConfigValidity.addShoulderTrackingOk(builder, shoulderTrackingOk);
   VRCConfigValidity.addUserHeightOk(builder, userHeightOk);
   VRCConfigValidity.addCalibrationVisualsOk(builder, calibrationVisualsOk);
   VRCConfigValidity.addTrackerModelOk(builder, trackerModelOk);
+  VRCConfigValidity.addSpineModeOk(builder, spineModeOk);
   VRCConfigValidity.addAvatarMeasurementTypeOk(builder, avatarMeasurementTypeOk);
   return VRCConfigValidity.endVRCConfigValidity(builder);
 }
@@ -103,6 +113,7 @@ unpack(): VRCConfigValidityT {
     this.userHeightOk(),
     this.calibrationVisualsOk(),
     this.trackerModelOk(),
+    this.spineModeOk(),
     this.avatarMeasurementTypeOk()
   );
 }
@@ -114,6 +125,7 @@ unpackTo(_o: VRCConfigValidityT): void {
   _o.userHeightOk = this.userHeightOk();
   _o.calibrationVisualsOk = this.calibrationVisualsOk();
   _o.trackerModelOk = this.trackerModelOk();
+  _o.spineModeOk = this.spineModeOk();
   _o.avatarMeasurementTypeOk = this.avatarMeasurementTypeOk();
 }
 }
@@ -125,6 +137,7 @@ constructor(
   public userHeightOk: boolean = false,
   public calibrationVisualsOk: boolean = false,
   public trackerModelOk: boolean = false,
+  public spineModeOk: boolean = false,
   public avatarMeasurementTypeOk: boolean = false
 ){}
 
@@ -136,6 +149,7 @@ pack(builder:flatbuffers.Builder): flatbuffers.Offset {
     this.userHeightOk,
     this.calibrationVisualsOk,
     this.trackerModelOk,
+    this.spineModeOk,
     this.avatarMeasurementTypeOk
   );
 }

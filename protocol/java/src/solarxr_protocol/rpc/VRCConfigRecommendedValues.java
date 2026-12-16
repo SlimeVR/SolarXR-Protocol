@@ -20,7 +20,13 @@ public final class VRCConfigRecommendedValues extends Table {
   public float userHeight() { int o = __offset(8); return o != 0 ? bb.getFloat(o + bb_pos) : 0.0f; }
   public boolean calibrationVisuals() { int o = __offset(10); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
   public int trackerModel() { int o = __offset(12); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
-  public int avatarMeasurementType() { int o = __offset(14); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
+  public int spineMode(int j) { int o = __offset(14); return o != 0 ? bb.get(__vector(o) + j * 1) & 0xFF : 0; }
+  public int spineModeLength() { int o = __offset(14); return o != 0 ? __vector_len(o) : 0; }
+  public ByteVector spineModeVector() { return spineModeVector(new ByteVector()); }
+  public ByteVector spineModeVector(ByteVector obj) { int o = __offset(14); return o != 0 ? obj.__assign(__vector(o), bb) : null; }
+  public ByteBuffer spineModeAsByteBuffer() { return __vector_as_bytebuffer(14, 1); }
+  public ByteBuffer spineModeInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 14, 1); }
+  public int avatarMeasurementType() { int o = __offset(16); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
 
   public static int createVRCConfigRecommendedValues(FlatBufferBuilder builder,
       boolean legacyMode,
@@ -28,8 +34,10 @@ public final class VRCConfigRecommendedValues extends Table {
       float userHeight,
       boolean calibrationVisuals,
       int trackerModel,
+      int spineModeOffset,
       int avatarMeasurementType) {
-    builder.startTable(6);
+    builder.startTable(7);
+    VRCConfigRecommendedValues.addSpineMode(builder, spineModeOffset);
     VRCConfigRecommendedValues.addUserHeight(builder, userHeight);
     VRCConfigRecommendedValues.addAvatarMeasurementType(builder, avatarMeasurementType);
     VRCConfigRecommendedValues.addTrackerModel(builder, trackerModel);
@@ -39,13 +47,17 @@ public final class VRCConfigRecommendedValues extends Table {
     return VRCConfigRecommendedValues.endVRCConfigRecommendedValues(builder);
   }
 
-  public static void startVRCConfigRecommendedValues(FlatBufferBuilder builder) { builder.startTable(6); }
+  public static void startVRCConfigRecommendedValues(FlatBufferBuilder builder) { builder.startTable(7); }
   public static void addLegacyMode(FlatBufferBuilder builder, boolean legacyMode) { builder.addBoolean(0, legacyMode, false); }
   public static void addShoulderTrackingDisabled(FlatBufferBuilder builder, boolean shoulderTrackingDisabled) { builder.addBoolean(1, shoulderTrackingDisabled, false); }
   public static void addUserHeight(FlatBufferBuilder builder, float userHeight) { builder.addFloat(2, userHeight, 0.0f); }
   public static void addCalibrationVisuals(FlatBufferBuilder builder, boolean calibrationVisuals) { builder.addBoolean(3, calibrationVisuals, false); }
   public static void addTrackerModel(FlatBufferBuilder builder, int trackerModel) { builder.addByte(4, (byte) trackerModel, (byte) 0); }
-  public static void addAvatarMeasurementType(FlatBufferBuilder builder, int avatarMeasurementType) { builder.addByte(5, (byte) avatarMeasurementType, (byte) 0); }
+  public static void addSpineMode(FlatBufferBuilder builder, int spineModeOffset) { builder.addOffset(5, spineModeOffset, 0); }
+  public static int createSpineModeVector(FlatBufferBuilder builder, byte[] data) { return builder.createByteVector(data); }
+  public static int createSpineModeVector(FlatBufferBuilder builder, ByteBuffer data) { return builder.createByteVector(data); }
+  public static void startSpineModeVector(FlatBufferBuilder builder, int numElems) { builder.startVector(1, numElems, 1); }
+  public static void addAvatarMeasurementType(FlatBufferBuilder builder, int avatarMeasurementType) { builder.addByte(6, (byte) avatarMeasurementType, (byte) 0); }
   public static int endVRCConfigRecommendedValues(FlatBufferBuilder builder) {
     int o = builder.endTable();
     return o;
@@ -73,11 +85,21 @@ public final class VRCConfigRecommendedValues extends Table {
     _o.setCalibrationVisuals(_oCalibrationVisuals);
     int _oTrackerModel = trackerModel();
     _o.setTrackerModel(_oTrackerModel);
+    int[] _oSpineMode = new int[spineModeLength()];
+    for (int _j = 0; _j < spineModeLength(); ++_j) {_oSpineMode[_j] = spineMode(_j);}
+    _o.setSpineMode(_oSpineMode);
     int _oAvatarMeasurementType = avatarMeasurementType();
     _o.setAvatarMeasurementType(_oAvatarMeasurementType);
   }
   public static int pack(FlatBufferBuilder builder, VRCConfigRecommendedValuesT _o) {
     if (_o == null) return 0;
+    int _spineMode = 0;
+    if (_o.getSpineMode() != null) {
+      byte[] __spineMode = new byte[_o.getSpineMode().length];
+      int _j = 0;
+      for (int _e : _o.getSpineMode()) { __spineMode[_j] = (byte) _e; _j++;}
+      _spineMode = createSpineModeVector(builder, __spineMode);
+    }
     return createVRCConfigRecommendedValues(
       builder,
       _o.getLegacyMode(),
@@ -85,6 +107,7 @@ public final class VRCConfigRecommendedValues extends Table {
       _o.getUserHeight(),
       _o.getCalibrationVisuals(),
       _o.getTrackerModel(),
+      _spineMode,
       _o.getAvatarMeasurementType());
   }
 }

@@ -3,6 +3,7 @@
 import * as flatbuffers from 'flatbuffers';
 
 import { VRCAvatarMeasurementType } from '../../solarxr-protocol/rpc/vrcavatar-measurement-type.js';
+import { VRCSpineMode } from '../../solarxr-protocol/rpc/vrcspine-mode.js';
 import { VRCTrackerModel } from '../../solarxr-protocol/rpc/vrctracker-model.js';
 
 
@@ -49,13 +50,18 @@ trackerModel():VRCTrackerModel {
   return offset ? this.bb!.readUint8(this.bb_pos + offset) : VRCTrackerModel.UNKNOWN;
 }
 
-avatarMeasurementType():VRCAvatarMeasurementType {
+spineMode():VRCSpineMode {
   const offset = this.bb!.__offset(this.bb_pos, 14);
+  return offset ? this.bb!.readUint8(this.bb_pos + offset) : VRCSpineMode.UNKNOWN;
+}
+
+avatarMeasurementType():VRCAvatarMeasurementType {
+  const offset = this.bb!.__offset(this.bb_pos, 16);
   return offset ? this.bb!.readUint8(this.bb_pos + offset) : VRCAvatarMeasurementType.UNKNOWN;
 }
 
 static startVRCConfigValues(builder:flatbuffers.Builder) {
-  builder.startObject(6);
+  builder.startObject(7);
 }
 
 static addLegacyMode(builder:flatbuffers.Builder, legacyMode:boolean) {
@@ -78,8 +84,12 @@ static addTrackerModel(builder:flatbuffers.Builder, trackerModel:VRCTrackerModel
   builder.addFieldInt8(4, trackerModel, VRCTrackerModel.UNKNOWN);
 }
 
+static addSpineMode(builder:flatbuffers.Builder, spineMode:VRCSpineMode) {
+  builder.addFieldInt8(5, spineMode, VRCSpineMode.UNKNOWN);
+}
+
 static addAvatarMeasurementType(builder:flatbuffers.Builder, avatarMeasurementType:VRCAvatarMeasurementType) {
-  builder.addFieldInt8(5, avatarMeasurementType, VRCAvatarMeasurementType.UNKNOWN);
+  builder.addFieldInt8(6, avatarMeasurementType, VRCAvatarMeasurementType.UNKNOWN);
 }
 
 static endVRCConfigValues(builder:flatbuffers.Builder):flatbuffers.Offset {
@@ -87,13 +97,14 @@ static endVRCConfigValues(builder:flatbuffers.Builder):flatbuffers.Offset {
   return offset;
 }
 
-static createVRCConfigValues(builder:flatbuffers.Builder, legacyMode:boolean, shoulderTrackingDisabled:boolean, userHeight:number, calibrationVisuals:boolean, trackerModel:VRCTrackerModel, avatarMeasurementType:VRCAvatarMeasurementType):flatbuffers.Offset {
+static createVRCConfigValues(builder:flatbuffers.Builder, legacyMode:boolean, shoulderTrackingDisabled:boolean, userHeight:number, calibrationVisuals:boolean, trackerModel:VRCTrackerModel, spineMode:VRCSpineMode, avatarMeasurementType:VRCAvatarMeasurementType):flatbuffers.Offset {
   VRCConfigValues.startVRCConfigValues(builder);
   VRCConfigValues.addLegacyMode(builder, legacyMode);
   VRCConfigValues.addShoulderTrackingDisabled(builder, shoulderTrackingDisabled);
   VRCConfigValues.addUserHeight(builder, userHeight);
   VRCConfigValues.addCalibrationVisuals(builder, calibrationVisuals);
   VRCConfigValues.addTrackerModel(builder, trackerModel);
+  VRCConfigValues.addSpineMode(builder, spineMode);
   VRCConfigValues.addAvatarMeasurementType(builder, avatarMeasurementType);
   return VRCConfigValues.endVRCConfigValues(builder);
 }
@@ -105,6 +116,7 @@ unpack(): VRCConfigValuesT {
     this.userHeight(),
     this.calibrationVisuals(),
     this.trackerModel(),
+    this.spineMode(),
     this.avatarMeasurementType()
   );
 }
@@ -116,6 +128,7 @@ unpackTo(_o: VRCConfigValuesT): void {
   _o.userHeight = this.userHeight();
   _o.calibrationVisuals = this.calibrationVisuals();
   _o.trackerModel = this.trackerModel();
+  _o.spineMode = this.spineMode();
   _o.avatarMeasurementType = this.avatarMeasurementType();
 }
 }
@@ -127,6 +140,7 @@ constructor(
   public userHeight: number = 0.0,
   public calibrationVisuals: boolean = false,
   public trackerModel: VRCTrackerModel = VRCTrackerModel.UNKNOWN,
+  public spineMode: VRCSpineMode = VRCSpineMode.UNKNOWN,
   public avatarMeasurementType: VRCAvatarMeasurementType = VRCAvatarMeasurementType.UNKNOWN
 ){}
 
@@ -138,6 +152,7 @@ pack(builder:flatbuffers.Builder): flatbuffers.Offset {
     this.userHeight,
     this.calibrationVisuals,
     this.trackerModel,
+    this.spineMode,
     this.avatarMeasurementType
   );
 }

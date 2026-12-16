@@ -13,6 +13,7 @@ public class VRCConfigRecommendedValuesT {
   private float userHeight;
   private boolean calibrationVisuals;
   private int trackerModel;
+  private int[] spineMode;
   private int avatarMeasurementType;
 
   public boolean getLegacyMode() { return legacyMode; }
@@ -35,6 +36,10 @@ public class VRCConfigRecommendedValuesT {
 
   public void setTrackerModel(int trackerModel) { this.trackerModel = trackerModel; }
 
+  public int[] getSpineMode() { return spineMode; }
+
+  public void setSpineMode(int[] spineMode) { this.spineMode = spineMode; }
+
   public int getAvatarMeasurementType() { return avatarMeasurementType; }
 
   public void setAvatarMeasurementType(int avatarMeasurementType) { this.avatarMeasurementType = avatarMeasurementType; }
@@ -46,6 +51,7 @@ public class VRCConfigRecommendedValuesT {
     this.userHeight = 0.0f;
     this.calibrationVisuals = false;
     this.trackerModel = 0;
+    this.spineMode = null;
     this.avatarMeasurementType = 0;
   }
 }

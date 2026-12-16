@@ -25,6 +25,20 @@ public enum class VRCTrackerModel(
   }
 }
 
+public enum class VRCSpineMode(
+  public val `value`: UByte,
+) {
+  UNKNOWN(0.toUByte()),
+  LOCK_HIP(1.toUByte()),
+  LOCK_HEAD(2.toUByte()),
+  LOCK_BOTH(3.toUByte()),
+  ;
+
+  public companion object {
+    public fun fromValue(`value`: UByte): VRCSpineMode? = entries.firstOrNull { it.value == value }
+  }
+}
+
 public enum class VRCAvatarMeasurementType(
   public val `value`: UByte,
 ) {
@@ -44,17 +58,19 @@ public data class VRCConfigValidity(
   public val userHeightOk: Boolean = false,
   public val calibrationVisualsOk: Boolean = false,
   public val trackerModelOk: Boolean = false,
+  public val spineModeOk: Boolean = false,
   public val avatarMeasurementTypeOk: Boolean = false,
 ) {
   public fun encode(builder: FlatBufferWriter): Int {
 
-    builder.startTable(6)
+    builder.startTable(7)
     builder.addBoolean(0, legacyModeOk, false)
     builder.addBoolean(1, shoulderTrackingOk, false)
     builder.addBoolean(2, userHeightOk, false)
     builder.addBoolean(3, calibrationVisualsOk, false)
     builder.addBoolean(4, trackerModelOk, false)
-    builder.addBoolean(5, avatarMeasurementTypeOk, false)
+    builder.addBoolean(5, spineModeOk, false)
+    builder.addBoolean(6, avatarMeasurementTypeOk, false)
     return builder.endTable()
   }
 
@@ -68,7 +84,8 @@ public data class VRCConfigValidity(
       val __offset_userHeightOk = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
       val __offset_calibrationVisualsOk = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
       val __offset_trackerModelOk = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
-      val __offset_avatarMeasurementTypeOk = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_spineModeOk = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_avatarMeasurementTypeOk = if (vtableSize > 16) bb.getShort(vtableOffset + 16).toInt() else 0
 
       return VRCConfigValidity(
               legacyModeOk = if (__offset_legacyModeOk != 0) bb.get(tableOffset + __offset_legacyModeOk) != 0.toByte() else false,
@@ -76,6 +93,7 @@ public data class VRCConfigValidity(
               userHeightOk = if (__offset_userHeightOk != 0) bb.get(tableOffset + __offset_userHeightOk) != 0.toByte() else false,
               calibrationVisualsOk = if (__offset_calibrationVisualsOk != 0) bb.get(tableOffset + __offset_calibrationVisualsOk) != 0.toByte() else false,
               trackerModelOk = if (__offset_trackerModelOk != 0) bb.get(tableOffset + __offset_trackerModelOk) != 0.toByte() else false,
+              spineModeOk = if (__offset_spineModeOk != 0) bb.get(tableOffset + __offset_spineModeOk) != 0.toByte() else false,
               avatarMeasurementTypeOk = if (__offset_avatarMeasurementTypeOk != 0) bb.get(tableOffset + __offset_avatarMeasurementTypeOk) != 0.toByte() else false
           )
     }
@@ -88,17 +106,19 @@ public data class VRCConfigValues(
   public val userHeight: Float = 0.0f,
   public val calibrationVisuals: Boolean = false,
   public val trackerModel: VRCTrackerModel = VRCTrackerModel.UNKNOWN,
+  public val spineMode: VRCSpineMode = VRCSpineMode.UNKNOWN,
   public val avatarMeasurementType: VRCAvatarMeasurementType = VRCAvatarMeasurementType.UNKNOWN,
 ) {
   public fun encode(builder: FlatBufferWriter): Int {
 
-    builder.startTable(6)
+    builder.startTable(7)
     builder.addBoolean(0, legacyMode, false)
     builder.addBoolean(1, shoulderTrackingDisabled, false)
     builder.addFloat(2, userHeight, 0.0)
     builder.addBoolean(3, calibrationVisuals, false)
     builder.addByte(4, trackerModel.value.toByte(), 0)
-    builder.addByte(5, avatarMeasurementType.value.toByte(), 0)
+    builder.addByte(5, spineMode.value.toByte(), 0)
+    builder.addByte(6, avatarMeasurementType.value.toByte(), 0)
     return builder.endTable()
   }
 
@@ -112,7 +132,8 @@ public data class VRCConfigValues(
       val __offset_userHeight = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
       val __offset_calibrationVisuals = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
       val __offset_trackerModel = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
-      val __offset_avatarMeasurementType = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_spineMode = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_avatarMeasurementType = if (vtableSize > 16) bb.getShort(vtableOffset + 16).toInt() else 0
 
       return VRCConfigValues(
               legacyMode = if (__offset_legacyMode != 0) bb.get(tableOffset + __offset_legacyMode) != 0.toByte() else false,
@@ -120,6 +141,7 @@ public data class VRCConfigValues(
               userHeight = if (__offset_userHeight != 0) bb.getFloat(tableOffset + __offset_userHeight) else 0.0f,
               calibrationVisuals = if (__offset_calibrationVisuals != 0) bb.get(tableOffset + __offset_calibrationVisuals) != 0.toByte() else false,
               trackerModel = if (__offset_trackerModel != 0) VRCTrackerModel.fromValue(bb.get(tableOffset + __offset_trackerModel).toUByte()) ?: VRCTrackerModel.UNKNOWN else VRCTrackerModel.UNKNOWN,
+              spineMode = if (__offset_spineMode != 0) VRCSpineMode.fromValue(bb.get(tableOffset + __offset_spineMode).toUByte()) ?: VRCSpineMode.UNKNOWN else VRCSpineMode.UNKNOWN,
               avatarMeasurementType = if (__offset_avatarMeasurementType != 0) VRCAvatarMeasurementType.fromValue(bb.get(tableOffset + __offset_avatarMeasurementType).toUByte()) ?: VRCAvatarMeasurementType.UNKNOWN else VRCAvatarMeasurementType.UNKNOWN
           )
     }
@@ -132,17 +154,20 @@ public data class VRCConfigRecommendedValues(
   public val userHeight: Float = 0.0f,
   public val calibrationVisuals: Boolean = false,
   public val trackerModel: VRCTrackerModel = VRCTrackerModel.UNKNOWN,
+  public val spineMode: List<VRCSpineMode>? = null,
   public val avatarMeasurementType: VRCAvatarMeasurementType = VRCAvatarMeasurementType.UNKNOWN,
 ) {
   public fun encode(builder: FlatBufferWriter): Int {
+    val __off_spineMode = spineMode?.let { builder.createByteVector(it.map { e -> e.value.toByte() }.toByteArray()) }
 
-    builder.startTable(6)
+    builder.startTable(7)
     builder.addBoolean(0, legacyMode, false)
     builder.addBoolean(1, shoulderTrackingDisabled, false)
     builder.addFloat(2, userHeight, 0.0)
     builder.addBoolean(3, calibrationVisuals, false)
     builder.addByte(4, trackerModel.value.toByte(), 0)
-    builder.addByte(5, avatarMeasurementType.value.toByte(), 0)
+    __off_spineMode?.let { builder.addOffset(5, it, 0) }
+    builder.addByte(6, avatarMeasurementType.value.toByte(), 0)
     return builder.endTable()
   }
 
@@ -156,7 +181,8 @@ public data class VRCConfigRecommendedValues(
       val __offset_userHeight = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
       val __offset_calibrationVisuals = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
       val __offset_trackerModel = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
-      val __offset_avatarMeasurementType = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_spineMode = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
+      val __offset_avatarMeasurementType = if (vtableSize > 16) bb.getShort(vtableOffset + 16).toInt() else 0
 
       return VRCConfigRecommendedValues(
               legacyMode = if (__offset_legacyMode != 0) bb.get(tableOffset + __offset_legacyMode) != 0.toByte() else false,
@@ -164,6 +190,7 @@ public data class VRCConfigRecommendedValues(
               userHeight = if (__offset_userHeight != 0) bb.getFloat(tableOffset + __offset_userHeight) else 0.0f,
               calibrationVisuals = if (__offset_calibrationVisuals != 0) bb.get(tableOffset + __offset_calibrationVisuals) != 0.toByte() else false,
               trackerModel = if (__offset_trackerModel != 0) VRCTrackerModel.fromValue(bb.get(tableOffset + __offset_trackerModel).toUByte()) ?: VRCTrackerModel.UNKNOWN else VRCTrackerModel.UNKNOWN,
+              spineMode = if (__offset_spineMode != 0) { val vecOff = tableOffset + __offset_spineMode + bb.getInt(tableOffset + __offset_spineMode); val len = bb.getInt(vecOff); (0 until len).mapNotNull { i -> VRCSpineMode.fromValue(bb.get(vecOff + 4 + i * 1).toUByte()) } } else null,
               avatarMeasurementType = if (__offset_avatarMeasurementType != 0) VRCAvatarMeasurementType.fromValue(bb.get(tableOffset + __offset_avatarMeasurementType).toUByte()) ?: VRCAvatarMeasurementType.UNKNOWN else VRCAvatarMeasurementType.UNKNOWN
           )
     }

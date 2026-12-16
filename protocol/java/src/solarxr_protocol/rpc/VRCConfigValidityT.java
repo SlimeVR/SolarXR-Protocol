@@ -13,6 +13,7 @@ public class VRCConfigValidityT {
   private boolean userHeightOk;
   private boolean calibrationVisualsOk;
   private boolean trackerModelOk;
+  private boolean spineModeOk;
   private boolean avatarMeasurementTypeOk;
 
   public boolean getLegacyModeOk() { return legacyModeOk; }
@@ -35,6 +36,10 @@ public class VRCConfigValidityT {
 
   public void setTrackerModelOk(boolean trackerModelOk) { this.trackerModelOk = trackerModelOk; }
 
+  public boolean getSpineModeOk() { return spineModeOk; }
+
+  public void setSpineModeOk(boolean spineModeOk) { this.spineModeOk = spineModeOk; }
+
   public boolean getAvatarMeasurementTypeOk() { return avatarMeasurementTypeOk; }
 
   public void setAvatarMeasurementTypeOk(boolean avatarMeasurementTypeOk) { this.avatarMeasurementTypeOk = avatarMeasurementTypeOk; }
@@ -46,6 +51,7 @@ public class VRCConfigValidityT {
     this.userHeightOk = false;
     this.calibrationVisualsOk = false;
     this.trackerModelOk = false;
+    this.spineModeOk = false;
     this.avatarMeasurementTypeOk = false;
   }
 }

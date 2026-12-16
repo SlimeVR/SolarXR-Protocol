@@ -30,7 +30,8 @@ impl<'a> VRCConfigRecommendedValues<'a> {
   pub const VT_USER_HEIGHT: flatbuffers::VOffsetT = 8;
   pub const VT_CALIBRATION_VISUALS: flatbuffers::VOffsetT = 10;
   pub const VT_TRACKER_MODEL: flatbuffers::VOffsetT = 12;
-  pub const VT_AVATAR_MEASUREMENT_TYPE: flatbuffers::VOffsetT = 14;
+  pub const VT_SPINE_MODE: flatbuffers::VOffsetT = 14;
+  pub const VT_AVATAR_MEASUREMENT_TYPE: flatbuffers::VOffsetT = 16;
 
   #[inline]
   pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
@@ -39,9 +40,10 @@ impl<'a> VRCConfigRecommendedValues<'a> {
   #[allow(unused_mut)]
   pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr>(
     _fbb: &'mut_bldr mut flatbuffers::FlatBufferBuilder<'bldr>,
-    args: &'args VRCConfigRecommendedValuesArgs
+    args: &'args VRCConfigRecommendedValuesArgs<'args>
   ) -> flatbuffers::WIPOffset<VRCConfigRecommendedValues<'bldr>> {
     let mut builder = VRCConfigRecommendedValuesBuilder::new(_fbb);
+    if let Some(x) = args.spine_mode { builder.add_spine_mode(x); }
     builder.add_user_height(args.user_height);
     builder.add_avatar_measurement_type(args.avatar_measurement_type);
     builder.add_tracker_model(args.tracker_model);
@@ -88,6 +90,13 @@ impl<'a> VRCConfigRecommendedValues<'a> {
     unsafe { self._tab.get::<VRCTrackerModel>(VRCConfigRecommendedValues::VT_TRACKER_MODEL, Some(VRCTrackerModel::UNKNOWN)).unwrap()}
   }
   #[inline]
+  pub fn spine_mode(&self) -> Option<flatbuffers::Vector<'a, VRCSpineMode>> {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<flatbuffers::ForwardsUOffset<flatbuffers::Vector<'a, VRCSpineMode>>>(VRCConfigRecommendedValues::VT_SPINE_MODE, None)}
+  }
+  #[inline]
   pub fn avatar_measurement_type(&self) -> VRCAvatarMeasurementType {
     // Safety:
     // Created from valid Table for this object
@@ -108,20 +117,22 @@ impl flatbuffers::Verifiable for VRCConfigRecommendedValues<'_> {
      .visit_field::<f32>("user_height", Self::VT_USER_HEIGHT, false)?
      .visit_field::<bool>("calibration_visuals", Self::VT_CALIBRATION_VISUALS, false)?
      .visit_field::<VRCTrackerModel>("tracker_model", Self::VT_TRACKER_MODEL, false)?
+     .visit_field::<flatbuffers::ForwardsUOffset<flatbuffers::Vector<'_, VRCSpineMode>>>("spine_mode", Self::VT_SPINE_MODE, false)?
      .visit_field::<VRCAvatarMeasurementType>("avatar_measurement_type", Self::VT_AVATAR_MEASUREMENT_TYPE, false)?
      .finish();
     Ok(())
   }
 }
-pub struct VRCConfigRecommendedValuesArgs {
+pub struct VRCConfigRecommendedValuesArgs<'a> {
     pub legacy_mode: bool,
     pub shoulder_tracking_disabled: bool,
     pub user_height: f32,
     pub calibration_visuals: bool,
     pub tracker_model: VRCTrackerModel,
+    pub spine_mode: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, VRCSpineMode>>>,
     pub avatar_measurement_type: VRCAvatarMeasurementType,
 }
-impl<'a> Default for VRCConfigRecommendedValuesArgs {
+impl<'a> Default for VRCConfigRecommendedValuesArgs<'a> {
   #[inline]
   fn default() -> Self {
     VRCConfigRecommendedValuesArgs {
@@ -130,6 +141,7 @@ impl<'a> Default for VRCConfigRecommendedValuesArgs {
       user_height: 0.0,
       calibration_visuals: false,
       tracker_model: VRCTrackerModel::UNKNOWN,
+      spine_mode: None,
       avatar_measurement_type: VRCAvatarMeasurementType::UNKNOWN,
     }
   }
@@ -161,6 +173,10 @@ impl<'a: 'b, 'b> VRCConfigRecommendedValuesBuilder<'a, 'b> {
     self.fbb_.push_slot::<VRCTrackerModel>(VRCConfigRecommendedValues::VT_TRACKER_MODEL, tracker_model, VRCTrackerModel::UNKNOWN);
   }
   #[inline]
+  pub fn add_spine_mode(&mut self, spine_mode: flatbuffers::WIPOffset<flatbuffers::Vector<'b , VRCSpineMode>>) {
+    self.fbb_.push_slot_always::<flatbuffers::WIPOffset<_>>(VRCConfigRecommendedValues::VT_SPINE_MODE, spine_mode);
+  }
+  #[inline]
   pub fn add_avatar_measurement_type(&mut self, avatar_measurement_type: VRCAvatarMeasurementType) {
     self.fbb_.push_slot::<VRCAvatarMeasurementType>(VRCConfigRecommendedValues::VT_AVATAR_MEASUREMENT_TYPE, avatar_measurement_type, VRCAvatarMeasurementType::UNKNOWN);
   }
@@ -187,6 +203,7 @@ impl core::fmt::Debug for VRCConfigRecommendedValues<'_> {
       ds.field("user_height", &self.user_height());
       ds.field("calibration_visuals", &self.calibration_visuals());
       ds.field("tracker_model", &self.tracker_model());
+      ds.field("spine_mode", &self.spine_mode());
       ds.field("avatar_measurement_type", &self.avatar_measurement_type());
       ds.finish()
   }

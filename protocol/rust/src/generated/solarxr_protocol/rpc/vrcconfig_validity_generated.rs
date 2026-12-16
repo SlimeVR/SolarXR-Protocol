@@ -30,7 +30,8 @@ impl<'a> VRCConfigValidity<'a> {
   pub const VT_USER_HEIGHT_OK: flatbuffers::VOffsetT = 8;
   pub const VT_CALIBRATION_VISUALS_OK: flatbuffers::VOffsetT = 10;
   pub const VT_TRACKER_MODEL_OK: flatbuffers::VOffsetT = 12;
-  pub const VT_AVATAR_MEASUREMENT_TYPE_OK: flatbuffers::VOffsetT = 14;
+  pub const VT_SPINE_MODE_OK: flatbuffers::VOffsetT = 14;
+  pub const VT_AVATAR_MEASUREMENT_TYPE_OK: flatbuffers::VOffsetT = 16;
 
   #[inline]
   pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
@@ -43,6 +44,7 @@ impl<'a> VRCConfigValidity<'a> {
   ) -> flatbuffers::WIPOffset<VRCConfigValidity<'bldr>> {
     let mut builder = VRCConfigValidityBuilder::new(_fbb);
     builder.add_avatar_measurement_type_ok(args.avatar_measurement_type_ok);
+    builder.add_spine_mode_ok(args.spine_mode_ok);
     builder.add_tracker_model_ok(args.tracker_model_ok);
     builder.add_calibration_visuals_ok(args.calibration_visuals_ok);
     builder.add_user_height_ok(args.user_height_ok);
@@ -88,6 +90,13 @@ impl<'a> VRCConfigValidity<'a> {
     unsafe { self._tab.get::<bool>(VRCConfigValidity::VT_TRACKER_MODEL_OK, Some(false)).unwrap()}
   }
   #[inline]
+  pub fn spine_mode_ok(&self) -> bool {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<bool>(VRCConfigValidity::VT_SPINE_MODE_OK, Some(false)).unwrap()}
+  }
+  #[inline]
   pub fn avatar_measurement_type_ok(&self) -> bool {
     // Safety:
     // Created from valid Table for this object
@@ -108,6 +117,7 @@ impl flatbuffers::Verifiable for VRCConfigValidity<'_> {
      .visit_field::<bool>("user_height_ok", Self::VT_USER_HEIGHT_OK, false)?
      .visit_field::<bool>("calibration_visuals_ok", Self::VT_CALIBRATION_VISUALS_OK, false)?
      .visit_field::<bool>("tracker_model_ok", Self::VT_TRACKER_MODEL_OK, false)?
+     .visit_field::<bool>("spine_mode_ok", Self::VT_SPINE_MODE_OK, false)?
      .visit_field::<bool>("avatar_measurement_type_ok", Self::VT_AVATAR_MEASUREMENT_TYPE_OK, false)?
      .finish();
     Ok(())
@@ -119,6 +129,7 @@ pub struct VRCConfigValidityArgs {
     pub user_height_ok: bool,
     pub calibration_visuals_ok: bool,
     pub tracker_model_ok: bool,
+    pub spine_mode_ok: bool,
     pub avatar_measurement_type_ok: bool,
 }
 impl<'a> Default for VRCConfigValidityArgs {
@@ -130,6 +141,7 @@ impl<'a> Default for VRCConfigValidityArgs {
       user_height_ok: false,
       calibration_visuals_ok: false,
       tracker_model_ok: false,
+      spine_mode_ok: false,
       avatar_measurement_type_ok: false,
     }
   }
@@ -161,6 +173,10 @@ impl<'a: 'b, 'b> VRCConfigValidityBuilder<'a, 'b> {
     self.fbb_.push_slot::<bool>(VRCConfigValidity::VT_TRACKER_MODEL_OK, tracker_model_ok, false);
   }
   #[inline]
+  pub fn add_spine_mode_ok(&mut self, spine_mode_ok: bool) {
+    self.fbb_.push_slot::<bool>(VRCConfigValidity::VT_SPINE_MODE_OK, spine_mode_ok, false);
+  }
+  #[inline]
   pub fn add_avatar_measurement_type_ok(&mut self, avatar_measurement_type_ok: bool) {
     self.fbb_.push_slot::<bool>(VRCConfigValidity::VT_AVATAR_MEASUREMENT_TYPE_OK, avatar_measurement_type_ok, false);
   }
@@ -187,6 +203,7 @@ impl core::fmt::Debug for VRCConfigValidity<'_> {
       ds.field("user_height_ok", &self.user_height_ok());
       ds.field("calibration_visuals_ok", &self.calibration_visuals_ok());
       ds.field("tracker_model_ok", &self.tracker_model_ok());
+      ds.field("spine_mode_ok", &self.spine_mode_ok());
       ds.field("avatar_measurement_type_ok", &self.avatar_measurement_type_ok());
       ds.finish()
   }
