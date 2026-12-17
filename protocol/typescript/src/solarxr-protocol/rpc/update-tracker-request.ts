@@ -40,20 +40,25 @@ mountingOrientation(obj?:Quat):Quat|null {
   return offset ? (obj || new Quat()).__init(this.bb_pos + offset, this.bb!) : null;
 }
 
+forceManualMounting():boolean {
+  const offset = this.bb!.__offset(this.bb_pos, 10);
+  return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
+}
+
 displayName():string|null
 displayName(optionalEncoding:flatbuffers.Encoding):string|Uint8Array|null
 displayName(optionalEncoding?:any):string|Uint8Array|null {
-  const offset = this.bb!.__offset(this.bb_pos, 10);
+  const offset = this.bb!.__offset(this.bb_pos, 12);
   return offset ? this.bb!.__string(this.bb_pos + offset, optionalEncoding) : null;
 }
 
 boneOffset(obj?:Vec3f):Vec3f|null {
-  const offset = this.bb!.__offset(this.bb_pos, 12);
+  const offset = this.bb!.__offset(this.bb_pos, 14);
   return offset ? (obj || new Vec3f()).__init(this.bb_pos + offset, this.bb!) : null;
 }
 
 static startUpdateTrackerRequest(builder:flatbuffers.Builder) {
-  builder.startObject(5);
+  builder.startObject(6);
 }
 
 static addTrackerId(builder:flatbuffers.Builder, trackerId:number) {
@@ -68,12 +73,16 @@ static addMountingOrientation(builder:flatbuffers.Builder, mountingOrientationOf
   builder.addFieldStruct(2, mountingOrientationOffset, 0);
 }
 
+static addForceManualMounting(builder:flatbuffers.Builder, forceManualMounting:boolean) {
+  builder.addFieldInt8(3, +forceManualMounting, +false);
+}
+
 static addDisplayName(builder:flatbuffers.Builder, displayNameOffset:flatbuffers.Offset) {
-  builder.addFieldOffset(3, displayNameOffset, 0);
+  builder.addFieldOffset(4, displayNameOffset, 0);
 }
 
 static addBoneOffset(builder:flatbuffers.Builder, boneOffsetOffset:flatbuffers.Offset) {
-  builder.addFieldStruct(4, boneOffsetOffset, 0);
+  builder.addFieldStruct(5, boneOffsetOffset, 0);
 }
 
 static endUpdateTrackerRequest(builder:flatbuffers.Builder):flatbuffers.Offset {
@@ -87,6 +96,7 @@ unpack(): UpdateTrackerRequestT {
     this.trackerId(),
     this.bodyPosition(),
     (this.mountingOrientation() !== null ? this.mountingOrientation()!.unpack() : null),
+    this.forceManualMounting(),
     this.displayName(),
     (this.boneOffset() !== null ? this.boneOffset()!.unpack() : null)
   );
@@ -97,6 +107,7 @@ unpackTo(_o: UpdateTrackerRequestT): void {
   _o.trackerId = this.trackerId();
   _o.bodyPosition = this.bodyPosition();
   _o.mountingOrientation = (this.mountingOrientation() !== null ? this.mountingOrientation()!.unpack() : null);
+  _o.forceManualMounting = this.forceManualMounting();
   _o.displayName = this.displayName();
   _o.boneOffset = (this.boneOffset() !== null ? this.boneOffset()!.unpack() : null);
 }
@@ -107,6 +118,7 @@ constructor(
   public trackerId: number = 0,
   public bodyPosition: BodyPart = BodyPart.NONE,
   public mountingOrientation: QuatT|null = null,
+  public forceManualMounting: boolean = false,
   public displayName: string|Uint8Array|null = null,
   public boneOffset: Vec3fT|null = null
 ){}
@@ -119,6 +131,7 @@ pack(builder:flatbuffers.Builder): flatbuffers.Offset {
   UpdateTrackerRequest.addTrackerId(builder, this.trackerId);
   UpdateTrackerRequest.addBodyPosition(builder, this.bodyPosition);
   UpdateTrackerRequest.addMountingOrientation(builder, (this.mountingOrientation !== null ? this.mountingOrientation!.pack(builder) : 0));
+  UpdateTrackerRequest.addForceManualMounting(builder, this.forceManualMounting);
   UpdateTrackerRequest.addDisplayName(builder, displayName);
   UpdateTrackerRequest.addBoneOffset(builder, (this.boneOffset !== null ? this.boneOffset!.pack(builder) : 0));
 

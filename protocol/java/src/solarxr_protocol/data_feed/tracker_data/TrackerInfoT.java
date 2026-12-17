@@ -14,6 +14,7 @@ public class TrackerInfoT {
   private int intendedBodyPart;
   private solarxr_protocol.datatypes.math.QuatT mountingOrientation;
   private solarxr_protocol.datatypes.math.QuatT mountingResetOrientation;
+  private boolean forceManualMounting;
   private String displayName;
   private String customName;
   private int lastMountingMethod;
@@ -44,6 +45,10 @@ public class TrackerInfoT {
 
   public void setMountingResetOrientation(solarxr_protocol.datatypes.math.QuatT mountingResetOrientation) { this.mountingResetOrientation = mountingResetOrientation; }
 
+  public boolean getForceManualMounting() { return forceManualMounting; }
+
+  public void setForceManualMounting(boolean forceManualMounting) { this.forceManualMounting = forceManualMounting; }
+
   public String getDisplayName() { return displayName; }
 
   public void setDisplayName(String displayName) { this.displayName = displayName; }
@@ -72,6 +77,7 @@ public class TrackerInfoT {
     this.intendedBodyPart = 0;
     this.mountingOrientation = new solarxr_protocol.datatypes.math.QuatT();
     this.mountingResetOrientation = new solarxr_protocol.datatypes.math.QuatT();
+    this.forceManualMounting = false;
     this.displayName = null;
     this.customName = null;
     this.lastMountingMethod = 0;

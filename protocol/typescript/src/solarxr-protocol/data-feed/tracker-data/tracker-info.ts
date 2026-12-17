@@ -77,12 +77,20 @@ mountingResetOrientation(obj?:Quat):Quat|null {
 }
 
 /**
+ * If true, this tracker always use the manual mounting (mounting_orientation), ignoring automatic mounting
+ */
+forceManualMounting():boolean {
+  const offset = this.bb!.__offset(this.bb_pos, 16);
+  return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
+}
+
+/**
  * A human-friendly name to display as the name of the tracker
  */
 displayName():string|null
 displayName(optionalEncoding:flatbuffers.Encoding):string|Uint8Array|null
 displayName(optionalEncoding?:any):string|Uint8Array|null {
-  const offset = this.bb!.__offset(this.bb_pos, 16);
+  const offset = this.bb!.__offset(this.bb_pos, 18);
   return offset ? this.bb!.__string(this.bb_pos + offset, optionalEncoding) : null;
 }
 
@@ -92,7 +100,7 @@ displayName(optionalEncoding?:any):string|Uint8Array|null {
 customName():string|null
 customName(optionalEncoding:flatbuffers.Encoding):string|Uint8Array|null
 customName(optionalEncoding?:any):string|Uint8Array|null {
-  const offset = this.bb!.__offset(this.bb_pos, 18);
+  const offset = this.bb!.__offset(this.bb_pos, 20);
   return offset ? this.bb!.__string(this.bb_pos + offset, optionalEncoding) : null;
 }
 
@@ -100,7 +108,7 @@ customName(optionalEncoding?:any):string|Uint8Array|null {
  * Last mounting method used to set mounting orientation for this tracker
  */
 lastMountingMethod():MountingMethod {
-  const offset = this.bb!.__offset(this.bb_pos, 20);
+  const offset = this.bb!.__offset(this.bb_pos, 22);
   return offset ? this.bb!.readUint8(this.bb_pos + offset) : MountingMethod.UNKNOWN;
 }
 
@@ -108,7 +116,7 @@ lastMountingMethod():MountingMethod {
  * Status of the tracker's magnetometer
  */
 magnetometer():MagnetometerStatus {
-  const offset = this.bb!.__offset(this.bb_pos, 22);
+  const offset = this.bb!.__offset(this.bb_pos, 24);
   return offset ? this.bb!.readUint8(this.bb_pos + offset) : MagnetometerStatus.NOT_SUPPORTED;
 }
 
@@ -116,12 +124,12 @@ magnetometer():MagnetometerStatus {
  * (for positional trackers) Offset from the head of the bone to the tracker. Ex: for a HMD this is around (0, 0, 0.1)
  */
 boneOffset(obj?:Vec3f):Vec3f|null {
-  const offset = this.bb!.__offset(this.bb_pos, 24);
+  const offset = this.bb!.__offset(this.bb_pos, 26);
   return offset ? (obj || new Vec3f()).__init(this.bb_pos + offset, this.bb!) : null;
 }
 
 static startTrackerInfo(builder:flatbuffers.Builder) {
-  builder.startObject(11);
+  builder.startObject(12);
 }
 
 static addIsImu(builder:flatbuffers.Builder, isImu:boolean) {
@@ -148,24 +156,28 @@ static addMountingResetOrientation(builder:flatbuffers.Builder, mountingResetOri
   builder.addFieldStruct(5, mountingResetOrientationOffset, 0);
 }
 
+static addForceManualMounting(builder:flatbuffers.Builder, forceManualMounting:boolean) {
+  builder.addFieldInt8(6, +forceManualMounting, +false);
+}
+
 static addDisplayName(builder:flatbuffers.Builder, displayNameOffset:flatbuffers.Offset) {
-  builder.addFieldOffset(6, displayNameOffset, 0);
+  builder.addFieldOffset(7, displayNameOffset, 0);
 }
 
 static addCustomName(builder:flatbuffers.Builder, customNameOffset:flatbuffers.Offset) {
-  builder.addFieldOffset(7, customNameOffset, 0);
+  builder.addFieldOffset(8, customNameOffset, 0);
 }
 
 static addLastMountingMethod(builder:flatbuffers.Builder, lastMountingMethod:MountingMethod) {
-  builder.addFieldInt8(8, lastMountingMethod, MountingMethod.UNKNOWN);
+  builder.addFieldInt8(9, lastMountingMethod, MountingMethod.UNKNOWN);
 }
 
 static addMagnetometer(builder:flatbuffers.Builder, magnetometer:MagnetometerStatus) {
-  builder.addFieldInt8(9, magnetometer, MagnetometerStatus.NOT_SUPPORTED);
+  builder.addFieldInt8(10, magnetometer, MagnetometerStatus.NOT_SUPPORTED);
 }
 
 static addBoneOffset(builder:flatbuffers.Builder, boneOffsetOffset:flatbuffers.Offset) {
-  builder.addFieldStruct(10, boneOffsetOffset, 0);
+  builder.addFieldStruct(11, boneOffsetOffset, 0);
 }
 
 static endTrackerInfo(builder:flatbuffers.Builder):flatbuffers.Offset {
@@ -182,6 +194,7 @@ unpack(): TrackerInfoT {
     this.intendedBodyPart(),
     (this.mountingOrientation() !== null ? this.mountingOrientation()!.unpack() : null),
     (this.mountingResetOrientation() !== null ? this.mountingResetOrientation()!.unpack() : null),
+    this.forceManualMounting(),
     this.displayName(),
     this.customName(),
     this.lastMountingMethod(),
@@ -198,6 +211,7 @@ unpackTo(_o: TrackerInfoT): void {
   _o.intendedBodyPart = this.intendedBodyPart();
   _o.mountingOrientation = (this.mountingOrientation() !== null ? this.mountingOrientation()!.unpack() : null);
   _o.mountingResetOrientation = (this.mountingResetOrientation() !== null ? this.mountingResetOrientation()!.unpack() : null);
+  _o.forceManualMounting = this.forceManualMounting();
   _o.displayName = this.displayName();
   _o.customName = this.customName();
   _o.lastMountingMethod = this.lastMountingMethod();
@@ -214,6 +228,7 @@ constructor(
   public intendedBodyPart: BodyPart = BodyPart.NONE,
   public mountingOrientation: QuatT|null = null,
   public mountingResetOrientation: QuatT|null = null,
+  public forceManualMounting: boolean = false,
   public displayName: string|Uint8Array|null = null,
   public customName: string|Uint8Array|null = null,
   public lastMountingMethod: MountingMethod = MountingMethod.UNKNOWN,
@@ -233,6 +248,7 @@ pack(builder:flatbuffers.Builder): flatbuffers.Offset {
   TrackerInfo.addIntendedBodyPart(builder, this.intendedBodyPart);
   TrackerInfo.addMountingOrientation(builder, (this.mountingOrientation !== null ? this.mountingOrientation!.pack(builder) : 0));
   TrackerInfo.addMountingResetOrientation(builder, (this.mountingResetOrientation !== null ? this.mountingResetOrientation!.pack(builder) : 0));
+  TrackerInfo.addForceManualMounting(builder, this.forceManualMounting);
   TrackerInfo.addDisplayName(builder, displayName);
   TrackerInfo.addCustomName(builder, customName);
   TrackerInfo.addLastMountingMethod(builder, this.lastMountingMethod);

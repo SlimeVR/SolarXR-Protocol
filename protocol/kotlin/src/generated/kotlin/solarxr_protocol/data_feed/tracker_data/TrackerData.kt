@@ -190,6 +190,7 @@ public data class TrackerInfo(
   public val intendedBodyPart: BodyPart = BodyPart.NONE,
   public val mountingOrientation: Quat? = null,
   public val mountingResetOrientation: Quat? = null,
+  public val forceManualMounting: Boolean = false,
   public val displayName: String? = null,
   public val customName: String? = null,
   public val lastMountingMethod: MountingMethod = MountingMethod.UNKNOWN,
@@ -200,18 +201,19 @@ public data class TrackerInfo(
     val __off_displayName = displayName?.let { builder.createString(it) }
     val __off_customName = customName?.let { builder.createString(it) }
 
-    builder.startTable(11)
+    builder.startTable(12)
     builder.addBoolean(0, isImu, false)
     builder.addShort(1, imuType.value.toShort(), 0)
     builder.addByte(2, bodyPart.value.toByte(), 0)
     builder.addByte(3, intendedBodyPart.value.toByte(), 0)
     mountingOrientation?.let { builder.addStruct(4, it.encode(builder), 0) }
     mountingResetOrientation?.let { builder.addStruct(5, it.encode(builder), 0) }
-    __off_displayName?.let { builder.addOffset(6, it, 0) }
-    __off_customName?.let { builder.addOffset(7, it, 0) }
-    builder.addByte(8, lastMountingMethod.value.toByte(), 0)
-    builder.addByte(9, magnetometer.value.toByte(), 0)
-    boneOffset?.let { builder.addStruct(10, it.encode(builder), 0) }
+    builder.addBoolean(6, forceManualMounting, false)
+    __off_displayName?.let { builder.addOffset(7, it, 0) }
+    __off_customName?.let { builder.addOffset(8, it, 0) }
+    builder.addByte(9, lastMountingMethod.value.toByte(), 0)
+    builder.addByte(10, magnetometer.value.toByte(), 0)
+    boneOffset?.let { builder.addStruct(11, it.encode(builder), 0) }
     return builder.endTable()
   }
 
@@ -226,11 +228,12 @@ public data class TrackerInfo(
       val __offset_intendedBodyPart = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
       val __offset_mountingOrientation = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
       val __offset_mountingResetOrientation = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
-      val __offset_displayName = if (vtableSize > 16) bb.getShort(vtableOffset + 16).toInt() else 0
-      val __offset_customName = if (vtableSize > 18) bb.getShort(vtableOffset + 18).toInt() else 0
-      val __offset_lastMountingMethod = if (vtableSize > 20) bb.getShort(vtableOffset + 20).toInt() else 0
-      val __offset_magnetometer = if (vtableSize > 22) bb.getShort(vtableOffset + 22).toInt() else 0
-      val __offset_boneOffset = if (vtableSize > 24) bb.getShort(vtableOffset + 24).toInt() else 0
+      val __offset_forceManualMounting = if (vtableSize > 16) bb.getShort(vtableOffset + 16).toInt() else 0
+      val __offset_displayName = if (vtableSize > 18) bb.getShort(vtableOffset + 18).toInt() else 0
+      val __offset_customName = if (vtableSize > 20) bb.getShort(vtableOffset + 20).toInt() else 0
+      val __offset_lastMountingMethod = if (vtableSize > 22) bb.getShort(vtableOffset + 22).toInt() else 0
+      val __offset_magnetometer = if (vtableSize > 24) bb.getShort(vtableOffset + 24).toInt() else 0
+      val __offset_boneOffset = if (vtableSize > 26) bb.getShort(vtableOffset + 26).toInt() else 0
 
       return TrackerInfo(
               isImu = if (__offset_isImu != 0) bb.get(tableOffset + __offset_isImu) != 0.toByte() else false,
@@ -239,6 +242,7 @@ public data class TrackerInfo(
               intendedBodyPart = if (__offset_intendedBodyPart != 0) BodyPart.fromValue(bb.get(tableOffset + __offset_intendedBodyPart).toUByte()) ?: BodyPart.NONE else BodyPart.NONE,
               mountingOrientation = if (__offset_mountingOrientation != 0) Quat.decode(bb, tableOffset + __offset_mountingOrientation) else null,
               mountingResetOrientation = if (__offset_mountingResetOrientation != 0) Quat.decode(bb, tableOffset + __offset_mountingResetOrientation) else null,
+              forceManualMounting = if (__offset_forceManualMounting != 0) bb.get(tableOffset + __offset_forceManualMounting) != 0.toByte() else false,
               displayName = if (__offset_displayName != 0) readFlatBufferString(bb, tableOffset + __offset_displayName) else null,
               customName = if (__offset_customName != 0) readFlatBufferString(bb, tableOffset + __offset_customName) else null,
               lastMountingMethod = if (__offset_lastMountingMethod != 0) MountingMethod.fromValue(bb.get(tableOffset + __offset_lastMountingMethod).toUByte()) ?: MountingMethod.UNKNOWN else MountingMethod.UNKNOWN,

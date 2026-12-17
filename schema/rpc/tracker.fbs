@@ -6,6 +6,7 @@ table UpdateTrackerRequest {
     tracker_id: uint16;
     body_position: solarxr_protocol.datatypes.BodyPart;
     mounting_orientation: solarxr_protocol.datatypes.math.Quat;
+    force_manual_mounting: bool;
     display_name: string;
     bone_offset: solarxr_protocol.datatypes.math.Vec3f;
 }

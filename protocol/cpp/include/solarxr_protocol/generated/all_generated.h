@@ -6401,11 +6401,12 @@ struct TrackerInfo FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
     VT_INTENDED_BODY_PART = 10,
     VT_MOUNTING_ORIENTATION = 12,
     VT_MOUNTING_RESET_ORIENTATION = 14,
-    VT_DISPLAY_NAME = 16,
-    VT_CUSTOM_NAME = 18,
-    VT_LAST_MOUNTING_METHOD = 20,
-    VT_MAGNETOMETER = 22,
-    VT_BONE_OFFSET = 24
+    VT_FORCE_MANUAL_MOUNTING = 16,
+    VT_DISPLAY_NAME = 18,
+    VT_CUSTOM_NAME = 20,
+    VT_LAST_MOUNTING_METHOD = 22,
+    VT_MAGNETOMETER = 24,
+    VT_BONE_OFFSET = 26
   };
   /// Indicates if the tracker is using an IMU for its tracking data
   bool is_imu() const {
@@ -6429,6 +6430,10 @@ struct TrackerInfo FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   /// The automatic mounting reset orientation. Used if last_mounting_method isn't MANUAL.
   const solarxr_protocol::datatypes::math::Quat *mounting_reset_orientation() const {
     return GetStruct<const solarxr_protocol::datatypes::math::Quat *>(VT_MOUNTING_RESET_ORIENTATION);
+  }
+  /// If true, this tracker always use the manual mounting (mounting_orientation), ignoring automatic mounting
+  bool force_manual_mounting() const {
+    return GetField<uint8_t>(VT_FORCE_MANUAL_MOUNTING, 0) != 0;
   }
   /// A human-friendly name to display as the name of the tracker
   const flatbuffers::String *display_name() const {
@@ -6458,6 +6463,7 @@ struct TrackerInfo FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<uint8_t>(verifier, VT_INTENDED_BODY_PART, 1) &&
            VerifyField<solarxr_protocol::datatypes::math::Quat>(verifier, VT_MOUNTING_ORIENTATION, 4) &&
            VerifyField<solarxr_protocol::datatypes::math::Quat>(verifier, VT_MOUNTING_RESET_ORIENTATION, 4) &&
+           VerifyField<uint8_t>(verifier, VT_FORCE_MANUAL_MOUNTING, 1) &&
            VerifyOffset(verifier, VT_DISPLAY_NAME) &&
            verifier.VerifyString(display_name()) &&
            VerifyOffset(verifier, VT_CUSTOM_NAME) &&
@@ -6490,6 +6496,9 @@ struct TrackerInfoBuilder {
   }
   void add_mounting_reset_orientation(const solarxr_protocol::datatypes::math::Quat *mounting_reset_orientation) {
     fbb_.AddStruct(TrackerInfo::VT_MOUNTING_RESET_ORIENTATION, mounting_reset_orientation);
+  }
+  void add_force_manual_mounting(bool force_manual_mounting) {
+    fbb_.AddElement<uint8_t>(TrackerInfo::VT_FORCE_MANUAL_MOUNTING, static_cast<uint8_t>(force_manual_mounting), 0);
   }
   void add_display_name(flatbuffers::Offset<flatbuffers::String> display_name) {
     fbb_.AddOffset(TrackerInfo::VT_DISPLAY_NAME, display_name);
@@ -6525,6 +6534,7 @@ inline flatbuffers::Offset<TrackerInfo> CreateTrackerInfo(
     solarxr_protocol::datatypes::BodyPart intended_body_part = solarxr_protocol::datatypes::BodyPart::NONE,
     const solarxr_protocol::datatypes::math::Quat *mounting_orientation = nullptr,
     const solarxr_protocol::datatypes::math::Quat *mounting_reset_orientation = nullptr,
+    bool force_manual_mounting = false,
     flatbuffers::Offset<flatbuffers::String> display_name = 0,
     flatbuffers::Offset<flatbuffers::String> custom_name = 0,
     solarxr_protocol::datatypes::MountingMethod last_mounting_method = solarxr_protocol::datatypes::MountingMethod::UNKNOWN,
@@ -6539,6 +6549,7 @@ inline flatbuffers::Offset<TrackerInfo> CreateTrackerInfo(
   builder_.add_imu_type(imu_type);
   builder_.add_magnetometer(magnetometer);
   builder_.add_last_mounting_method(last_mounting_method);
+  builder_.add_force_manual_mounting(force_manual_mounting);
   builder_.add_intended_body_part(intended_body_part);
   builder_.add_body_part(body_part);
   builder_.add_is_imu(is_imu);
@@ -6553,6 +6564,7 @@ inline flatbuffers::Offset<TrackerInfo> CreateTrackerInfoDirect(
     solarxr_protocol::datatypes::BodyPart intended_body_part = solarxr_protocol::datatypes::BodyPart::NONE,
     const solarxr_protocol::datatypes::math::Quat *mounting_orientation = nullptr,
     const solarxr_protocol::datatypes::math::Quat *mounting_reset_orientation = nullptr,
+    bool force_manual_mounting = false,
     const char *display_name = nullptr,
     const char *custom_name = nullptr,
     solarxr_protocol::datatypes::MountingMethod last_mounting_method = solarxr_protocol::datatypes::MountingMethod::UNKNOWN,
@@ -6568,6 +6580,7 @@ inline flatbuffers::Offset<TrackerInfo> CreateTrackerInfoDirect(
       intended_body_part,
       mounting_orientation,
       mounting_reset_orientation,
+      force_manual_mounting,
       display_name__,
       custom_name__,
       last_mounting_method,
@@ -15555,8 +15568,9 @@ struct UpdateTrackerRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table
     VT_TRACKER_ID = 4,
     VT_BODY_POSITION = 6,
     VT_MOUNTING_ORIENTATION = 8,
-    VT_DISPLAY_NAME = 10,
-    VT_BONE_OFFSET = 12
+    VT_FORCE_MANUAL_MOUNTING = 10,
+    VT_DISPLAY_NAME = 12,
+    VT_BONE_OFFSET = 14
   };
   uint16_t tracker_id() const {
     return GetField<uint16_t>(VT_TRACKER_ID, 0);
@@ -15566,6 +15580,9 @@ struct UpdateTrackerRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table
   }
   const solarxr_protocol::datatypes::math::Quat *mounting_orientation() const {
     return GetStruct<const solarxr_protocol::datatypes::math::Quat *>(VT_MOUNTING_ORIENTATION);
+  }
+  bool force_manual_mounting() const {
+    return GetField<uint8_t>(VT_FORCE_MANUAL_MOUNTING, 0) != 0;
   }
   const flatbuffers::String *display_name() const {
     return GetPointer<const flatbuffers::String *>(VT_DISPLAY_NAME);
@@ -15578,6 +15595,7 @@ struct UpdateTrackerRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table
            VerifyField<uint16_t>(verifier, VT_TRACKER_ID, 2) &&
            VerifyField<uint8_t>(verifier, VT_BODY_POSITION, 1) &&
            VerifyField<solarxr_protocol::datatypes::math::Quat>(verifier, VT_MOUNTING_ORIENTATION, 4) &&
+           VerifyField<uint8_t>(verifier, VT_FORCE_MANUAL_MOUNTING, 1) &&
            VerifyOffset(verifier, VT_DISPLAY_NAME) &&
            verifier.VerifyString(display_name()) &&
            VerifyField<solarxr_protocol::datatypes::math::Vec3f>(verifier, VT_BONE_OFFSET, 4) &&
@@ -15597,6 +15615,9 @@ struct UpdateTrackerRequestBuilder {
   }
   void add_mounting_orientation(const solarxr_protocol::datatypes::math::Quat *mounting_orientation) {
     fbb_.AddStruct(UpdateTrackerRequest::VT_MOUNTING_ORIENTATION, mounting_orientation);
+  }
+  void add_force_manual_mounting(bool force_manual_mounting) {
+    fbb_.AddElement<uint8_t>(UpdateTrackerRequest::VT_FORCE_MANUAL_MOUNTING, static_cast<uint8_t>(force_manual_mounting), 0);
   }
   void add_display_name(flatbuffers::Offset<flatbuffers::String> display_name) {
     fbb_.AddOffset(UpdateTrackerRequest::VT_DISPLAY_NAME, display_name);
@@ -15620,6 +15641,7 @@ inline flatbuffers::Offset<UpdateTrackerRequest> CreateUpdateTrackerRequest(
     uint16_t tracker_id = 0,
     solarxr_protocol::datatypes::BodyPart body_position = solarxr_protocol::datatypes::BodyPart::NONE,
     const solarxr_protocol::datatypes::math::Quat *mounting_orientation = nullptr,
+    bool force_manual_mounting = false,
     flatbuffers::Offset<flatbuffers::String> display_name = 0,
     const solarxr_protocol::datatypes::math::Vec3f *bone_offset = nullptr) {
   UpdateTrackerRequestBuilder builder_(_fbb);
@@ -15627,6 +15649,7 @@ inline flatbuffers::Offset<UpdateTrackerRequest> CreateUpdateTrackerRequest(
   builder_.add_display_name(display_name);
   builder_.add_mounting_orientation(mounting_orientation);
   builder_.add_tracker_id(tracker_id);
+  builder_.add_force_manual_mounting(force_manual_mounting);
   builder_.add_body_position(body_position);
   return builder_.Finish();
 }
@@ -15636,6 +15659,7 @@ inline flatbuffers::Offset<UpdateTrackerRequest> CreateUpdateTrackerRequestDirec
     uint16_t tracker_id = 0,
     solarxr_protocol::datatypes::BodyPart body_position = solarxr_protocol::datatypes::BodyPart::NONE,
     const solarxr_protocol::datatypes::math::Quat *mounting_orientation = nullptr,
+    bool force_manual_mounting = false,
     const char *display_name = nullptr,
     const solarxr_protocol::datatypes::math::Vec3f *bone_offset = nullptr) {
   auto display_name__ = display_name ? _fbb.CreateString(display_name) : 0;
@@ -15644,6 +15668,7 @@ inline flatbuffers::Offset<UpdateTrackerRequest> CreateUpdateTrackerRequestDirec
       tracker_id,
       body_position,
       mounting_orientation,
+      force_manual_mounting,
       display_name__,
       bone_offset);
 }

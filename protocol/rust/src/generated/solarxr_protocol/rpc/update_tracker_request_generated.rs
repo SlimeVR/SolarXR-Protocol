@@ -28,8 +28,9 @@ impl<'a> UpdateTrackerRequest<'a> {
   pub const VT_TRACKER_ID: flatbuffers::VOffsetT = 4;
   pub const VT_BODY_POSITION: flatbuffers::VOffsetT = 6;
   pub const VT_MOUNTING_ORIENTATION: flatbuffers::VOffsetT = 8;
-  pub const VT_DISPLAY_NAME: flatbuffers::VOffsetT = 10;
-  pub const VT_BONE_OFFSET: flatbuffers::VOffsetT = 12;
+  pub const VT_FORCE_MANUAL_MOUNTING: flatbuffers::VOffsetT = 10;
+  pub const VT_DISPLAY_NAME: flatbuffers::VOffsetT = 12;
+  pub const VT_BONE_OFFSET: flatbuffers::VOffsetT = 14;
 
   #[inline]
   pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
@@ -45,6 +46,7 @@ impl<'a> UpdateTrackerRequest<'a> {
     if let Some(x) = args.display_name { builder.add_display_name(x); }
     if let Some(x) = args.mounting_orientation { builder.add_mounting_orientation(x); }
     builder.add_tracker_id(args.tracker_id);
+    builder.add_force_manual_mounting(args.force_manual_mounting);
     builder.add_body_position(args.body_position);
     builder.finish()
   }
@@ -72,6 +74,13 @@ impl<'a> UpdateTrackerRequest<'a> {
     unsafe { self._tab.get::<super::datatypes::math::Quat>(UpdateTrackerRequest::VT_MOUNTING_ORIENTATION, None)}
   }
   #[inline]
+  pub fn force_manual_mounting(&self) -> bool {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<bool>(UpdateTrackerRequest::VT_FORCE_MANUAL_MOUNTING, Some(false)).unwrap()}
+  }
+  #[inline]
   pub fn display_name(&self) -> Option<&'a str> {
     // Safety:
     // Created from valid Table for this object
@@ -97,6 +106,7 @@ impl flatbuffers::Verifiable for UpdateTrackerRequest<'_> {
      .visit_field::<u16>("tracker_id", Self::VT_TRACKER_ID, false)?
      .visit_field::<super::datatypes::BodyPart>("body_position", Self::VT_BODY_POSITION, false)?
      .visit_field::<super::datatypes::math::Quat>("mounting_orientation", Self::VT_MOUNTING_ORIENTATION, false)?
+     .visit_field::<bool>("force_manual_mounting", Self::VT_FORCE_MANUAL_MOUNTING, false)?
      .visit_field::<flatbuffers::ForwardsUOffset<&str>>("display_name", Self::VT_DISPLAY_NAME, false)?
      .visit_field::<super::datatypes::math::Vec3f>("bone_offset", Self::VT_BONE_OFFSET, false)?
      .finish();
@@ -107,6 +117,7 @@ pub struct UpdateTrackerRequestArgs<'a> {
     pub tracker_id: u16,
     pub body_position: super::datatypes::BodyPart,
     pub mounting_orientation: Option<&'a super::datatypes::math::Quat>,
+    pub force_manual_mounting: bool,
     pub display_name: Option<flatbuffers::WIPOffset<&'a str>>,
     pub bone_offset: Option<&'a super::datatypes::math::Vec3f>,
 }
@@ -117,6 +128,7 @@ impl<'a> Default for UpdateTrackerRequestArgs<'a> {
       tracker_id: 0,
       body_position: super::datatypes::BodyPart::NONE,
       mounting_orientation: None,
+      force_manual_mounting: false,
       display_name: None,
       bone_offset: None,
     }
@@ -139,6 +151,10 @@ impl<'a: 'b, 'b> UpdateTrackerRequestBuilder<'a, 'b> {
   #[inline]
   pub fn add_mounting_orientation(&mut self, mounting_orientation: &super::datatypes::math::Quat) {
     self.fbb_.push_slot_always::<&super::datatypes::math::Quat>(UpdateTrackerRequest::VT_MOUNTING_ORIENTATION, mounting_orientation);
+  }
+  #[inline]
+  pub fn add_force_manual_mounting(&mut self, force_manual_mounting: bool) {
+    self.fbb_.push_slot::<bool>(UpdateTrackerRequest::VT_FORCE_MANUAL_MOUNTING, force_manual_mounting, false);
   }
   #[inline]
   pub fn add_display_name(&mut self, display_name: flatbuffers::WIPOffset<&'b  str>) {
@@ -169,6 +185,7 @@ impl core::fmt::Debug for UpdateTrackerRequest<'_> {
       ds.field("tracker_id", &self.tracker_id());
       ds.field("body_position", &self.body_position());
       ds.field("mounting_orientation", &self.mounting_orientation());
+      ds.field("force_manual_mounting", &self.force_manual_mounting());
       ds.field("display_name", &self.display_name());
       ds.field("bone_offset", &self.bone_offset());
       ds.finish()

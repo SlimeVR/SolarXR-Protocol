@@ -78,6 +78,8 @@ table TrackerInfo {
     mounting_orientation: solarxr_protocol.datatypes.math.Quat;
     /// The automatic mounting reset orientation. Used if last_mounting_method isn't MANUAL.
     mounting_reset_orientation: solarxr_protocol.datatypes.math.Quat;
+    /// If true, this tracker always use the manual mounting (mounting_orientation), ignoring automatic mounting
+    force_manual_mounting: bool;
     /// A human-friendly name to display as the name of the tracker
     display_name: string;
     /// name to display as the name of the tracker set by the user

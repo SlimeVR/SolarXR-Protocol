@@ -42,43 +42,48 @@ public final class TrackerInfo extends Table {
   public solarxr_protocol.datatypes.math.Quat mountingResetOrientation() { return mountingResetOrientation(new solarxr_protocol.datatypes.math.Quat()); }
   public solarxr_protocol.datatypes.math.Quat mountingResetOrientation(solarxr_protocol.datatypes.math.Quat obj) { int o = __offset(14); return o != 0 ? obj.__assign(o + bb_pos, bb) : null; }
   /**
+   * If true, this tracker always use the manual mounting (mounting_orientation), ignoring automatic mounting
+   */
+  public boolean forceManualMounting() { int o = __offset(16); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
+  /**
    * A human-friendly name to display as the name of the tracker
    */
-  public String displayName() { int o = __offset(16); return o != 0 ? __string(o + bb_pos) : null; }
-  public ByteBuffer displayNameAsByteBuffer() { return __vector_as_bytebuffer(16, 1); }
-  public ByteBuffer displayNameInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 16, 1); }
+  public String displayName() { int o = __offset(18); return o != 0 ? __string(o + bb_pos) : null; }
+  public ByteBuffer displayNameAsByteBuffer() { return __vector_as_bytebuffer(18, 1); }
+  public ByteBuffer displayNameInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 18, 1); }
   /**
    * name to display as the name of the tracker set by the user
    */
-  public String customName() { int o = __offset(18); return o != 0 ? __string(o + bb_pos) : null; }
-  public ByteBuffer customNameAsByteBuffer() { return __vector_as_bytebuffer(18, 1); }
-  public ByteBuffer customNameInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 18, 1); }
+  public String customName() { int o = __offset(20); return o != 0 ? __string(o + bb_pos) : null; }
+  public ByteBuffer customNameAsByteBuffer() { return __vector_as_bytebuffer(20, 1); }
+  public ByteBuffer customNameInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 20, 1); }
   /**
    * Last mounting method used to set mounting orientation for this tracker
    */
-  public int lastMountingMethod() { int o = __offset(20); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
+  public int lastMountingMethod() { int o = __offset(22); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
   /**
    * Status of the tracker's magnetometer
    */
-  public int magnetometer() { int o = __offset(22); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
+  public int magnetometer() { int o = __offset(24); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
   /**
    * (for positional trackers) Offset from the head of the bone to the tracker. Ex: for a HMD this is around (0, 0, 0.1)
    */
   public solarxr_protocol.datatypes.math.Vec3f boneOffset() { return boneOffset(new solarxr_protocol.datatypes.math.Vec3f()); }
-  public solarxr_protocol.datatypes.math.Vec3f boneOffset(solarxr_protocol.datatypes.math.Vec3f obj) { int o = __offset(24); return o != 0 ? obj.__assign(o + bb_pos, bb) : null; }
+  public solarxr_protocol.datatypes.math.Vec3f boneOffset(solarxr_protocol.datatypes.math.Vec3f obj) { int o = __offset(26); return o != 0 ? obj.__assign(o + bb_pos, bb) : null; }
 
-  public static void startTrackerInfo(FlatBufferBuilder builder) { builder.startTable(11); }
+  public static void startTrackerInfo(FlatBufferBuilder builder) { builder.startTable(12); }
   public static void addIsImu(FlatBufferBuilder builder, boolean isImu) { builder.addBoolean(0, isImu, false); }
   public static void addImuType(FlatBufferBuilder builder, int imuType) { builder.addShort(1, (short) imuType, (short) 0); }
   public static void addBodyPart(FlatBufferBuilder builder, int bodyPart) { builder.addByte(2, (byte) bodyPart, (byte) 0); }
   public static void addIntendedBodyPart(FlatBufferBuilder builder, int intendedBodyPart) { builder.addByte(3, (byte) intendedBodyPart, (byte) 0); }
   public static void addMountingOrientation(FlatBufferBuilder builder, int mountingOrientationOffset) { builder.addStruct(4, mountingOrientationOffset, 0); }
   public static void addMountingResetOrientation(FlatBufferBuilder builder, int mountingResetOrientationOffset) { builder.addStruct(5, mountingResetOrientationOffset, 0); }
-  public static void addDisplayName(FlatBufferBuilder builder, int displayNameOffset) { builder.addOffset(6, displayNameOffset, 0); }
-  public static void addCustomName(FlatBufferBuilder builder, int customNameOffset) { builder.addOffset(7, customNameOffset, 0); }
-  public static void addLastMountingMethod(FlatBufferBuilder builder, int lastMountingMethod) { builder.addByte(8, (byte) lastMountingMethod, (byte) 0); }
-  public static void addMagnetometer(FlatBufferBuilder builder, int magnetometer) { builder.addByte(9, (byte) magnetometer, (byte) 0); }
-  public static void addBoneOffset(FlatBufferBuilder builder, int boneOffsetOffset) { builder.addStruct(10, boneOffsetOffset, 0); }
+  public static void addForceManualMounting(FlatBufferBuilder builder, boolean forceManualMounting) { builder.addBoolean(6, forceManualMounting, false); }
+  public static void addDisplayName(FlatBufferBuilder builder, int displayNameOffset) { builder.addOffset(7, displayNameOffset, 0); }
+  public static void addCustomName(FlatBufferBuilder builder, int customNameOffset) { builder.addOffset(8, customNameOffset, 0); }
+  public static void addLastMountingMethod(FlatBufferBuilder builder, int lastMountingMethod) { builder.addByte(9, (byte) lastMountingMethod, (byte) 0); }
+  public static void addMagnetometer(FlatBufferBuilder builder, int magnetometer) { builder.addByte(10, (byte) magnetometer, (byte) 0); }
+  public static void addBoneOffset(FlatBufferBuilder builder, int boneOffsetOffset) { builder.addStruct(11, boneOffsetOffset, 0); }
   public static int endTrackerInfo(FlatBufferBuilder builder) {
     int o = builder.endTable();
     return o;
@@ -108,6 +113,8 @@ public final class TrackerInfo extends Table {
     else _o.setMountingOrientation(null);
     if (mountingResetOrientation() != null) mountingResetOrientation().unpackTo(_o.getMountingResetOrientation());
     else _o.setMountingResetOrientation(null);
+    boolean _oForceManualMounting = forceManualMounting();
+    _o.setForceManualMounting(_oForceManualMounting);
     String _oDisplayName = displayName();
     _o.setDisplayName(_oDisplayName);
     String _oCustomName = customName();
@@ -130,6 +137,7 @@ public final class TrackerInfo extends Table {
     addIntendedBodyPart(builder, _o.getIntendedBodyPart());
     addMountingOrientation(builder, solarxr_protocol.datatypes.math.Quat.pack(builder, _o.getMountingOrientation()));
     addMountingResetOrientation(builder, solarxr_protocol.datatypes.math.Quat.pack(builder, _o.getMountingResetOrientation()));
+    addForceManualMounting(builder, _o.getForceManualMounting());
     addDisplayName(builder, _displayName);
     addCustomName(builder, _customName);
     addLastMountingMethod(builder, _o.getLastMountingMethod());

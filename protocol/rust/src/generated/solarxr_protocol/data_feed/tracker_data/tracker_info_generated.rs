@@ -32,11 +32,12 @@ impl<'a> TrackerInfo<'a> {
   pub const VT_INTENDED_BODY_PART: flatbuffers::VOffsetT = 10;
   pub const VT_MOUNTING_ORIENTATION: flatbuffers::VOffsetT = 12;
   pub const VT_MOUNTING_RESET_ORIENTATION: flatbuffers::VOffsetT = 14;
-  pub const VT_DISPLAY_NAME: flatbuffers::VOffsetT = 16;
-  pub const VT_CUSTOM_NAME: flatbuffers::VOffsetT = 18;
-  pub const VT_LAST_MOUNTING_METHOD: flatbuffers::VOffsetT = 20;
-  pub const VT_MAGNETOMETER: flatbuffers::VOffsetT = 22;
-  pub const VT_BONE_OFFSET: flatbuffers::VOffsetT = 24;
+  pub const VT_FORCE_MANUAL_MOUNTING: flatbuffers::VOffsetT = 16;
+  pub const VT_DISPLAY_NAME: flatbuffers::VOffsetT = 18;
+  pub const VT_CUSTOM_NAME: flatbuffers::VOffsetT = 20;
+  pub const VT_LAST_MOUNTING_METHOD: flatbuffers::VOffsetT = 22;
+  pub const VT_MAGNETOMETER: flatbuffers::VOffsetT = 24;
+  pub const VT_BONE_OFFSET: flatbuffers::VOffsetT = 26;
 
   #[inline]
   pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
@@ -56,6 +57,7 @@ impl<'a> TrackerInfo<'a> {
     builder.add_imu_type(args.imu_type);
     builder.add_magnetometer(args.magnetometer);
     builder.add_last_mounting_method(args.last_mounting_method);
+    builder.add_force_manual_mounting(args.force_manual_mounting);
     builder.add_intended_body_part(args.intended_body_part);
     builder.add_body_part(args.body_part);
     builder.add_is_imu(args.is_imu);
@@ -109,6 +111,14 @@ impl<'a> TrackerInfo<'a> {
     // Created from valid Table for this object
     // which contains a valid value in this slot
     unsafe { self._tab.get::<super::super::datatypes::math::Quat>(TrackerInfo::VT_MOUNTING_RESET_ORIENTATION, None)}
+  }
+  /// If true, this tracker always use the manual mounting (mounting_orientation), ignoring automatic mounting
+  #[inline]
+  pub fn force_manual_mounting(&self) -> bool {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<bool>(TrackerInfo::VT_FORCE_MANUAL_MOUNTING, Some(false)).unwrap()}
   }
   /// A human-friendly name to display as the name of the tracker
   #[inline]
@@ -165,6 +175,7 @@ impl flatbuffers::Verifiable for TrackerInfo<'_> {
      .visit_field::<super::super::datatypes::BodyPart>("intended_body_part", Self::VT_INTENDED_BODY_PART, false)?
      .visit_field::<super::super::datatypes::math::Quat>("mounting_orientation", Self::VT_MOUNTING_ORIENTATION, false)?
      .visit_field::<super::super::datatypes::math::Quat>("mounting_reset_orientation", Self::VT_MOUNTING_RESET_ORIENTATION, false)?
+     .visit_field::<bool>("force_manual_mounting", Self::VT_FORCE_MANUAL_MOUNTING, false)?
      .visit_field::<flatbuffers::ForwardsUOffset<&str>>("display_name", Self::VT_DISPLAY_NAME, false)?
      .visit_field::<flatbuffers::ForwardsUOffset<&str>>("custom_name", Self::VT_CUSTOM_NAME, false)?
      .visit_field::<super::super::datatypes::MountingMethod>("last_mounting_method", Self::VT_LAST_MOUNTING_METHOD, false)?
@@ -181,6 +192,7 @@ pub struct TrackerInfoArgs<'a> {
     pub intended_body_part: super::super::datatypes::BodyPart,
     pub mounting_orientation: Option<&'a super::super::datatypes::math::Quat>,
     pub mounting_reset_orientation: Option<&'a super::super::datatypes::math::Quat>,
+    pub force_manual_mounting: bool,
     pub display_name: Option<flatbuffers::WIPOffset<&'a str>>,
     pub custom_name: Option<flatbuffers::WIPOffset<&'a str>>,
     pub last_mounting_method: super::super::datatypes::MountingMethod,
@@ -197,6 +209,7 @@ impl<'a> Default for TrackerInfoArgs<'a> {
       intended_body_part: super::super::datatypes::BodyPart::NONE,
       mounting_orientation: None,
       mounting_reset_orientation: None,
+      force_manual_mounting: false,
       display_name: None,
       custom_name: None,
       last_mounting_method: super::super::datatypes::MountingMethod::UNKNOWN,
@@ -234,6 +247,10 @@ impl<'a: 'b, 'b> TrackerInfoBuilder<'a, 'b> {
   #[inline]
   pub fn add_mounting_reset_orientation(&mut self, mounting_reset_orientation: &super::super::datatypes::math::Quat) {
     self.fbb_.push_slot_always::<&super::super::datatypes::math::Quat>(TrackerInfo::VT_MOUNTING_RESET_ORIENTATION, mounting_reset_orientation);
+  }
+  #[inline]
+  pub fn add_force_manual_mounting(&mut self, force_manual_mounting: bool) {
+    self.fbb_.push_slot::<bool>(TrackerInfo::VT_FORCE_MANUAL_MOUNTING, force_manual_mounting, false);
   }
   #[inline]
   pub fn add_display_name(&mut self, display_name: flatbuffers::WIPOffset<&'b  str>) {
@@ -279,6 +296,7 @@ impl core::fmt::Debug for TrackerInfo<'_> {
       ds.field("intended_body_part", &self.intended_body_part());
       ds.field("mounting_orientation", &self.mounting_orientation());
       ds.field("mounting_reset_orientation", &self.mounting_reset_orientation());
+      ds.field("force_manual_mounting", &self.force_manual_mounting());
       ds.field("display_name", &self.display_name());
       ds.field("custom_name", &self.custom_name());
       ds.field("last_mounting_method", &self.last_mounting_method());

@@ -11,6 +11,7 @@ public class UpdateTrackerRequestT {
   private int trackerId;
   private int bodyPosition;
   private solarxr_protocol.datatypes.math.QuatT mountingOrientation;
+  private boolean forceManualMounting;
   private String displayName;
   private solarxr_protocol.datatypes.math.Vec3fT boneOffset;
 
@@ -26,6 +27,10 @@ public class UpdateTrackerRequestT {
 
   public void setMountingOrientation(solarxr_protocol.datatypes.math.QuatT mountingOrientation) { this.mountingOrientation = mountingOrientation; }
 
+  public boolean getForceManualMounting() { return forceManualMounting; }
+
+  public void setForceManualMounting(boolean forceManualMounting) { this.forceManualMounting = forceManualMounting; }
+
   public String getDisplayName() { return displayName; }
 
   public void setDisplayName(String displayName) { this.displayName = displayName; }
@@ -39,6 +44,7 @@ public class UpdateTrackerRequestT {
     this.trackerId = 0;
     this.bodyPosition = 0;
     this.mountingOrientation = new solarxr_protocol.datatypes.math.QuatT();
+    this.forceManualMounting = false;
     this.displayName = null;
     this.boneOffset = new solarxr_protocol.datatypes.math.Vec3fT();
   }

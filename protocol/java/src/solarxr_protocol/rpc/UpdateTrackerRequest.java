@@ -19,18 +19,20 @@ public final class UpdateTrackerRequest extends Table {
   public int bodyPosition() { int o = __offset(6); return o != 0 ? bb.get(o + bb_pos) & 0xFF : 0; }
   public solarxr_protocol.datatypes.math.Quat mountingOrientation() { return mountingOrientation(new solarxr_protocol.datatypes.math.Quat()); }
   public solarxr_protocol.datatypes.math.Quat mountingOrientation(solarxr_protocol.datatypes.math.Quat obj) { int o = __offset(8); return o != 0 ? obj.__assign(o + bb_pos, bb) : null; }
-  public String displayName() { int o = __offset(10); return o != 0 ? __string(o + bb_pos) : null; }
-  public ByteBuffer displayNameAsByteBuffer() { return __vector_as_bytebuffer(10, 1); }
-  public ByteBuffer displayNameInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 10, 1); }
+  public boolean forceManualMounting() { int o = __offset(10); return o != 0 ? 0!=bb.get(o + bb_pos) : false; }
+  public String displayName() { int o = __offset(12); return o != 0 ? __string(o + bb_pos) : null; }
+  public ByteBuffer displayNameAsByteBuffer() { return __vector_as_bytebuffer(12, 1); }
+  public ByteBuffer displayNameInByteBuffer(ByteBuffer _bb) { return __vector_in_bytebuffer(_bb, 12, 1); }
   public solarxr_protocol.datatypes.math.Vec3f boneOffset() { return boneOffset(new solarxr_protocol.datatypes.math.Vec3f()); }
-  public solarxr_protocol.datatypes.math.Vec3f boneOffset(solarxr_protocol.datatypes.math.Vec3f obj) { int o = __offset(12); return o != 0 ? obj.__assign(o + bb_pos, bb) : null; }
+  public solarxr_protocol.datatypes.math.Vec3f boneOffset(solarxr_protocol.datatypes.math.Vec3f obj) { int o = __offset(14); return o != 0 ? obj.__assign(o + bb_pos, bb) : null; }
 
-  public static void startUpdateTrackerRequest(FlatBufferBuilder builder) { builder.startTable(5); }
+  public static void startUpdateTrackerRequest(FlatBufferBuilder builder) { builder.startTable(6); }
   public static void addTrackerId(FlatBufferBuilder builder, int trackerId) { builder.addShort(0, (short) trackerId, (short) 0); }
   public static void addBodyPosition(FlatBufferBuilder builder, int bodyPosition) { builder.addByte(1, (byte) bodyPosition, (byte) 0); }
   public static void addMountingOrientation(FlatBufferBuilder builder, int mountingOrientationOffset) { builder.addStruct(2, mountingOrientationOffset, 0); }
-  public static void addDisplayName(FlatBufferBuilder builder, int displayNameOffset) { builder.addOffset(3, displayNameOffset, 0); }
-  public static void addBoneOffset(FlatBufferBuilder builder, int boneOffsetOffset) { builder.addStruct(4, boneOffsetOffset, 0); }
+  public static void addForceManualMounting(FlatBufferBuilder builder, boolean forceManualMounting) { builder.addBoolean(3, forceManualMounting, false); }
+  public static void addDisplayName(FlatBufferBuilder builder, int displayNameOffset) { builder.addOffset(4, displayNameOffset, 0); }
+  public static void addBoneOffset(FlatBufferBuilder builder, int boneOffsetOffset) { builder.addStruct(5, boneOffsetOffset, 0); }
   public static int endUpdateTrackerRequest(FlatBufferBuilder builder) {
     int o = builder.endTable();
     return o;
@@ -54,6 +56,8 @@ public final class UpdateTrackerRequest extends Table {
     _o.setBodyPosition(_oBodyPosition);
     if (mountingOrientation() != null) mountingOrientation().unpackTo(_o.getMountingOrientation());
     else _o.setMountingOrientation(null);
+    boolean _oForceManualMounting = forceManualMounting();
+    _o.setForceManualMounting(_oForceManualMounting);
     String _oDisplayName = displayName();
     _o.setDisplayName(_oDisplayName);
     if (boneOffset() != null) boneOffset().unpackTo(_o.getBoneOffset());
@@ -66,6 +70,7 @@ public final class UpdateTrackerRequest extends Table {
     addTrackerId(builder, _o.getTrackerId());
     addBodyPosition(builder, _o.getBodyPosition());
     addMountingOrientation(builder, solarxr_protocol.datatypes.math.Quat.pack(builder, _o.getMountingOrientation()));
+    addForceManualMounting(builder, _o.getForceManualMounting());
     addDisplayName(builder, _displayName);
     addBoneOffset(builder, solarxr_protocol.datatypes.math.Vec3f.pack(builder, _o.getBoneOffset()));
     return endUpdateTrackerRequest(builder);
