@@ -5,7 +5,7 @@ package solarxr_protocol.datatypes.hardware_info;
 @SuppressWarnings("unused")
 public final class ImuType {
   private ImuType() { }
-  public static final int Other = 0;
+  public static final int UNKNOWN = 0;
   public static final int MPU9250 = 1;
   public static final int MPU6500 = 2;
   public static final int BNO080 = 3;
@@ -25,6 +25,7 @@ public final class ImuType {
   public static final int ICM45605 = 17;
   public static final int ADC_RESISTANCE = 18;
   public static final int ICM55686 = 19;
+  public static final int ISM330BX = 20;
   public static final int DEV_RESERVED = 250;
 }
 

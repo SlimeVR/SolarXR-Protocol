@@ -15,8 +15,8 @@ pub const ENUM_MIN_IMU_TYPE: u16 = 0;
 pub const ENUM_MAX_IMU_TYPE: u16 = 250;
 #[deprecated(since = "2.0.0", note = "Use associated constants instead. This will no longer be generated in 2021.")]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_IMU_TYPE: [ImuType; 21] = [
-  ImuType::Other,
+pub const ENUM_VALUES_IMU_TYPE: [ImuType; 22] = [
+  ImuType::UNKNOWN,
   ImuType::MPU9250,
   ImuType::MPU6500,
   ImuType::BNO080,
@@ -36,6 +36,7 @@ pub const ENUM_VALUES_IMU_TYPE: [ImuType; 21] = [
   ImuType::ICM45605,
   ImuType::ADC_RESISTANCE,
   ImuType::ICM55686,
+  ImuType::ISM330BX,
   ImuType::DEV_RESERVED,
 ];
 
@@ -44,7 +45,7 @@ pub const ENUM_VALUES_IMU_TYPE: [ImuType; 21] = [
 pub struct ImuType(pub u16);
 #[allow(non_upper_case_globals)]
 impl ImuType {
-  pub const Other: Self = Self(0);
+  pub const UNKNOWN: Self = Self(0);
   pub const MPU9250: Self = Self(1);
   pub const MPU6500: Self = Self(2);
   pub const BNO080: Self = Self(3);
@@ -64,12 +65,13 @@ impl ImuType {
   pub const ICM45605: Self = Self(17);
   pub const ADC_RESISTANCE: Self = Self(18);
   pub const ICM55686: Self = Self(19);
+  pub const ISM330BX: Self = Self(20);
   pub const DEV_RESERVED: Self = Self(250);
 
   pub const ENUM_MIN: u16 = 0;
   pub const ENUM_MAX: u16 = 250;
   pub const ENUM_VALUES: &'static [Self] = &[
-    Self::Other,
+    Self::UNKNOWN,
     Self::MPU9250,
     Self::MPU6500,
     Self::BNO080,
@@ -89,12 +91,13 @@ impl ImuType {
     Self::ICM45605,
     Self::ADC_RESISTANCE,
     Self::ICM55686,
+    Self::ISM330BX,
     Self::DEV_RESERVED,
   ];
   /// Returns the variant's name or "" if unknown.
   pub fn variant_name(self) -> Option<&'static str> {
     match self {
-      Self::Other => Some("Other"),
+      Self::UNKNOWN => Some("UNKNOWN"),
       Self::MPU9250 => Some("MPU9250"),
       Self::MPU6500 => Some("MPU6500"),
       Self::BNO080 => Some("BNO080"),
@@ -114,6 +117,7 @@ impl ImuType {
       Self::ICM45605 => Some("ICM45605"),
       Self::ADC_RESISTANCE => Some("ADC_RESISTANCE"),
       Self::ICM55686 => Some("ICM55686"),
+      Self::ISM330BX => Some("ISM330BX"),
       Self::DEV_RESERVED => Some("DEV_RESERVED"),
       _ => None,
     }

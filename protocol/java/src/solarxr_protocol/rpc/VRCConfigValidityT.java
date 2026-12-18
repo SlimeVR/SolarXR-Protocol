@@ -11,12 +11,10 @@ public class VRCConfigValidityT {
   private boolean legacyModeOk;
   private boolean shoulderTrackingOk;
   private boolean userHeightOk;
-  private boolean calibrationRangeOk;
   private boolean calibrationVisualsOk;
   private boolean trackerModelOk;
   private boolean spineModeOk;
   private boolean avatarMeasurementTypeOk;
-  private boolean shoulderWidthCompensationOk;
 
   public boolean getLegacyModeOk() { return legacyModeOk; }
 
@@ -29,10 +27,6 @@ public class VRCConfigValidityT {
   public boolean getUserHeightOk() { return userHeightOk; }
 
   public void setUserHeightOk(boolean userHeightOk) { this.userHeightOk = userHeightOk; }
-
-  public boolean getCalibrationRangeOk() { return calibrationRangeOk; }
-
-  public void setCalibrationRangeOk(boolean calibrationRangeOk) { this.calibrationRangeOk = calibrationRangeOk; }
 
   public boolean getCalibrationVisualsOk() { return calibrationVisualsOk; }
 
@@ -50,21 +44,15 @@ public class VRCConfigValidityT {
 
   public void setAvatarMeasurementTypeOk(boolean avatarMeasurementTypeOk) { this.avatarMeasurementTypeOk = avatarMeasurementTypeOk; }
 
-  public boolean getShoulderWidthCompensationOk() { return shoulderWidthCompensationOk; }
-
-  public void setShoulderWidthCompensationOk(boolean shoulderWidthCompensationOk) { this.shoulderWidthCompensationOk = shoulderWidthCompensationOk; }
-
 
   public VRCConfigValidityT() {
     this.legacyModeOk = false;
     this.shoulderTrackingOk = false;
     this.userHeightOk = false;
-    this.calibrationRangeOk = false;
     this.calibrationVisualsOk = false;
     this.trackerModelOk = false;
     this.spineModeOk = false;
     this.avatarMeasurementTypeOk = false;
-    this.shoulderWidthCompensationOk = false;
   }
 }
 
