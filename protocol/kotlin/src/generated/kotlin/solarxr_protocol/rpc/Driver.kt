@@ -3,6 +3,7 @@ package solarxr_protocol.rpc
 import dev.slimevr.fbscodegen.runtime.FlatBufferReader
 import dev.slimevr.fbscodegen.runtime.FlatBufferWriter
 import kotlin.Boolean
+import kotlin.Float
 import kotlin.Int
 import kotlin.UByte
 
@@ -20,12 +21,20 @@ public class DriverSettingsRequest : RpcMessage {
 public data class DriverSettingsResponse(
   public val enabled: Boolean = false,
   public val sendVelocity: Boolean = false,
+  public val controllerTrackingFallback: Boolean = false,
+  public val controllerTrackingFallbackPoseDeadzone: Float = 0.0f,
+  public val controllerTrackingFallbackInterpolation: Boolean = false,
+  public val controllerTrackingFallbackInterpolationRange: Float = 0.0f,
 ) : RpcMessage {
   public fun encode(builder: FlatBufferWriter): Int {
 
-    builder.startTable(2)
+    builder.startTable(6)
     builder.addBoolean(0, enabled, false)
     builder.addBoolean(1, sendVelocity, false)
+    builder.addBoolean(2, controllerTrackingFallback, false)
+    builder.addFloat(3, controllerTrackingFallbackPoseDeadzone, 0.0)
+    builder.addBoolean(4, controllerTrackingFallbackInterpolation, false)
+    builder.addFloat(5, controllerTrackingFallbackInterpolationRange, 0.0)
     return builder.endTable()
   }
 
@@ -36,24 +45,43 @@ public data class DriverSettingsResponse(
 
       val __offset_enabled = if (vtableSize > 4) bb.getShort(vtableOffset + 4).toInt() else 0
       val __offset_sendVelocity = if (vtableSize > 6) bb.getShort(vtableOffset + 6).toInt() else 0
+      val __offset_controllerTrackingFallback = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
+      val __offset_controllerTrackingFallbackPoseDeadzone = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
+      val __offset_controllerTrackingFallbackInterpolation = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
+      val __offset_controllerTrackingFallbackInterpolationRange = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
 
       return DriverSettingsResponse(
               enabled = if (__offset_enabled != 0) bb.get(tableOffset + __offset_enabled) != 0.toByte() else false,
-              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false
+              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false,
+              controllerTrackingFallback = if (__offset_controllerTrackingFallback != 0) bb.get(tableOffset + __offset_controllerTrackingFallback) != 0.toByte() else false,
+              controllerTrackingFallbackPoseDeadzone = if (__offset_controllerTrackingFallbackPoseDeadzone != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackPoseDeadzone) else 0.0f,
+              controllerTrackingFallbackInterpolation = if (__offset_controllerTrackingFallbackInterpolation != 0) bb.get(tableOffset + __offset_controllerTrackingFallbackInterpolation) != 0.toByte() else false,
+              controllerTrackingFallbackInterpolationRange = if (__offset_controllerTrackingFallbackInterpolationRange != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackInterpolationRange) else 0.0f
           )
     }
   }
 }
 
+/**
+ * See member descriptions in DriverSettingsResponse.
+ */
 public data class ChangeDriverSettingsRequest(
   public val enabled: Boolean = false,
   public val sendVelocity: Boolean = false,
+  public val controllerTrackingFallback: Boolean = false,
+  public val controllerTrackingFallbackPoseDeadzone: Float = 0.0f,
+  public val controllerTrackingFallbackInterpolation: Boolean = false,
+  public val controllerTrackingFallbackInterpolationRange: Float = 0.0f,
 ) : RpcMessage {
   public fun encode(builder: FlatBufferWriter): Int {
 
-    builder.startTable(2)
+    builder.startTable(6)
     builder.addBoolean(0, enabled, false)
     builder.addBoolean(1, sendVelocity, false)
+    builder.addBoolean(2, controllerTrackingFallback, false)
+    builder.addFloat(3, controllerTrackingFallbackPoseDeadzone, 0.0)
+    builder.addBoolean(4, controllerTrackingFallbackInterpolation, false)
+    builder.addFloat(5, controllerTrackingFallbackInterpolationRange, 0.0)
     return builder.endTable()
   }
 
@@ -64,10 +92,18 @@ public data class ChangeDriverSettingsRequest(
 
       val __offset_enabled = if (vtableSize > 4) bb.getShort(vtableOffset + 4).toInt() else 0
       val __offset_sendVelocity = if (vtableSize > 6) bb.getShort(vtableOffset + 6).toInt() else 0
+      val __offset_controllerTrackingFallback = if (vtableSize > 8) bb.getShort(vtableOffset + 8).toInt() else 0
+      val __offset_controllerTrackingFallbackPoseDeadzone = if (vtableSize > 10) bb.getShort(vtableOffset + 10).toInt() else 0
+      val __offset_controllerTrackingFallbackInterpolation = if (vtableSize > 12) bb.getShort(vtableOffset + 12).toInt() else 0
+      val __offset_controllerTrackingFallbackInterpolationRange = if (vtableSize > 14) bb.getShort(vtableOffset + 14).toInt() else 0
 
       return ChangeDriverSettingsRequest(
               enabled = if (__offset_enabled != 0) bb.get(tableOffset + __offset_enabled) != 0.toByte() else false,
-              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false
+              sendVelocity = if (__offset_sendVelocity != 0) bb.get(tableOffset + __offset_sendVelocity) != 0.toByte() else false,
+              controllerTrackingFallback = if (__offset_controllerTrackingFallback != 0) bb.get(tableOffset + __offset_controllerTrackingFallback) != 0.toByte() else false,
+              controllerTrackingFallbackPoseDeadzone = if (__offset_controllerTrackingFallbackPoseDeadzone != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackPoseDeadzone) else 0.0f,
+              controllerTrackingFallbackInterpolation = if (__offset_controllerTrackingFallbackInterpolation != 0) bb.get(tableOffset + __offset_controllerTrackingFallbackInterpolation) != 0.toByte() else false,
+              controllerTrackingFallbackInterpolationRange = if (__offset_controllerTrackingFallbackInterpolationRange != 0) bb.getFloat(tableOffset + __offset_controllerTrackingFallbackInterpolationRange) else 0.0f
           )
     }
   }
